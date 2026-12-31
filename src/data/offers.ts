@@ -11,8 +11,8 @@ export type Offer = {
 export const offers: Offer[] = [
   {
     slug: "hostinger",
-    title: "Hostinger VPS: diskon s/d 20%",
-    subtitle: "Pakai kode WAYPHANTOMME",
+    title: "Diskon Hostinger s/d 20%",
+    subtitle: "Kode WAYPHANTOMME",
     url: "https://www.hostinger.com/id?REFERRALCODE=WAYPHANTOMME",
     logo: "/logos/hostinger.svg",
     code: "WAYPHANTOMME",
@@ -21,7 +21,7 @@ export const offers: Offer[] = [
   {
     slug: "yapp",
     title: "Konsultasi 1:1",
-    subtitle: "Sesi strategi berbayar · slot terbatas",
+    subtitle: "Sesi strategi berbayar",
     url: "https://yapp.ink/wayphantomme",
     logo: "/logos/yapp.png",
   },

@@ -4,15 +4,17 @@ import { faqs, site } from "../data/site";
 
 <section class="section section-soft" id="faq">
   <div class="wrap">
-    <h2>FAQ</h2>
+    <p class="eyebrow">FAQ</p>
+    <h2>Yang sering ditanya</h2>
     <div class="faq">
       {
         faqs.map((item, index) => (
           <details open={index === 0}>
             <summary>{item.question}</summary>
-            {item.question === "How do we start?" ? (
+            {item.question === "Kapan paketnya dibuka?" ? (
               <p>
-                Send a message on <a href={site.linkedinUrl}>LinkedIn</a>.
+                Masih segera hadir. Harga dan detail paket belum dibuka. Kalau mau dikabari, DM Instagram{" "}
+                <a href={site.instagramUrl} target="_blank" rel="noopener">@wayphantomme</a>.
               </p>
             ) : (
               <p>{item.answer}</p>

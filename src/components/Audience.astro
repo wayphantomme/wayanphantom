@@ -1,0 +1,20 @@
+---
+const chips = [
+  "Pemula konten",
+  "Kreator",
+  "UMKM",
+  "Freelancer",
+  "Tim kecil",
+];
+---
+
+<section class="section section-soft" id="cocok">
+  <div class="wrap">
+    <p class="eyebrow">Buat siapa</p>
+    <h2>Cocok untuk</h2>
+    <p class="section-lead">Kalau kamu mau bikin konten lebih rapi, tanpa harus jago edit dari hari pertama.</p>
+    <ul class="chips">
+      {chips.map((chip) => <li>{chip}</li>)}
+    </ul>
+  </div>
+</section>

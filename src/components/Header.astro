@@ -4,12 +4,15 @@ import Mascot from "./Mascot.astro";
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="Wayan Phantom, beranda">
       <Mascot nav />
-      <span>Wayan Phantom</span>
+      <span class="brand-wordmark" aria-hidden="true">
+        <span>&gt;_</span><span>wayan</span><span class="brand-phantom">phantom</span><span class="brand-cursor"></span>
+      </span>
     </a>
-    <nav class="nav" aria-label="Page">
-      <a href="#work">Work</a>
+    <nav class="nav" aria-label="Bagian halaman">
+      <a href="#alur">Alur</a>
+      <a href="#harga">Harga</a>
       <a href="#faq">FAQ</a>
     </nav>
   </div>

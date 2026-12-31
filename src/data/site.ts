@@ -1,14 +1,14 @@
 export const site = {
   name: "Wayan Phantom Megaditha",
-  title: "Wayan Phantom Megaditha · AI Automation Specialist",
+  title: "Wayan Phantom · Konten & Video Pakai Claude",
   description:
-    "AI Automation Specialist in Bali. I build AI workflows with Claude, AI agents, n8n, Make, and Zapier that save founders and small teams hours.",
+    "Belajar bikin konten dan edit video pakai Claude. Alurnya santai, kamu yang cek hasilnya, dan nanti bisa lanjut ke AI automation.",
   url: "https://wayanphantom.pages.dev/",
-  jobTitle: "AI Automation Specialist",
+  jobTitle: "Konten dan AI Automation",
   n8nCreatorUrl: "https://n8n.io/creators/wayphantomme/",
   linkedinUrl: "https://www.linkedin.com/in/wayphantomme/",
   githubUrl: "https://github.com/wayphantomme",
-  instagramUrl: "https://www.instagram.com/wayphantomme/",
+  instagramUrl: "https://instagram.com/wayphantomme",
   youtubeUrl: "https://www.youtube.com/@wayphantomme",
   devtoUrl: "https://dev.to/wayphantomme",
   tiktokUrl: "https://www.tiktok.com/@wayphantomme",
@@ -28,66 +28,43 @@ export const sameAs = [
 
 export const faqs = [
   {
-    question: "Which tools do you use?",
+    question: "Perlu laptop?",
     answer:
-      "I use the simplest tool that fits the job. That is often Claude, AI agents, n8n, Make, or Zapier.",
+      "Iya. Alur bikin konten dan edit video ini dikerjain di laptop atau komputer. HP bisa dipakai buat buka info dan DM, tapi kerja utamanya di layar yang lebih besar.",
   },
   {
-    question: "Do I need n8n?",
+    question: "Langganan Claude sudah termasuk?",
     answer:
-      "Not always. If another tool is a better fit for your team, I will use that instead.",
+      "Belum. Langganan Claude dibayar terpisah ke Anthropic, di luar paket yang nanti dibuka.",
   },
   {
-    question: "Can you work remotely?",
+    question: "Harus jago edit atau coding?",
     answer:
-      "Yes. I work remotely with teams in Singapore and worldwide.",
+      "Nggak harus. Kamu belajar ngasih arahan yang jelas, ngecek hasilnya, lalu merapikan yang masih kurang.",
   },
   {
-    question: "How do we start?",
+    question: "Bisa dipakai di HP?",
     answer:
-      "Send a message on LinkedIn.",
-  },
-] as const;
-
-export const templates = [
-  {
-    id: "20797",
-    title: "Create monday.com tasks from Fireflies transcripts",
-    href: "https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/",
+      "Buat nonton info, bisa. Buat ngerjain konten dan edit video, lebih aman pakai laptop.",
   },
   {
-    id: "20866",
-    title: "Score and route GoHighLevel leads",
-    href: "https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/",
+    question: "Pasti dapat penghasilan?",
+    answer:
+      "Nggak ada yang bisa menjanjikan itu. Hasilnya tergantung kontenmu, penonton, dan aturan tiap platform.",
   },
   {
-    id: "21040",
-    title: "Send daily executive briefings",
-    href: "https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/",
+    question: "Ini resmi dari Anthropic?",
+    answer:
+      "Bukan. Wayan Phantom nggak berafiliasi dengan Anthropic. Claude cuma tools yang dipakai di alur ini.",
   },
   {
-    id: "24534",
-    title: "Monitor WhatsApp sales SLAs",
-    href: "https://n8n.io/workflows/24534-monitor-whatsapp-sales-slas-and-escalate-chats-with-gemini-and-postgres/",
+    question: "Kapan paketnya dibuka?",
+    answer:
+      "Masih segera hadir. Harga dan detail paket belum dibuka. Kalau mau dikabari, DM Instagram @wayphantomme.",
   },
   {
-    id: "24752",
-    title: "Verify WhatsApp payment receipts",
-    href: "https://n8n.io/workflows/24752-verify-whatsapp-payment-receipts-with-gemini-and-google-sheets/",
-  },
-  {
-    id: "24772",
-    title: "Audit freight carrier invoices",
-    href: "https://n8n.io/workflows/24772-audit-freight-carrier-invoices-against-rate-cards-with-gemini-and-google-sheets/",
-  },
-  {
-    id: "24773",
-    title: "Flag junk Meta lead ad submissions",
-    href: "https://n8n.io/workflows/24773-flag-junk-meta-lead-ad-submissions-with-gemini-google-sheets-and-whatsapp/",
-  },
-  {
-    id: "24952",
-    title: "Grade device trade-ins and approve buyback offers",
-    href: "https://n8n.io/workflows/24952-grade-device-trade-ins-and-approve-buyback-offers-with-gemini-postgres-and-slack/",
+    question: "Nanti cuma soal konten?",
+    answer:
+      "Fokus pertamanya bikin konten dan edit video pakai Claude. Dari situ alurnya bisa melebar ke AI automation yang lebih luas.",
   },
 ] as const;
