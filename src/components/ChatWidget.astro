@@ -1,0 +1,168 @@
+---
+import Icon from "./Icon.astro";
+
+const suggestions = [
+  "Paketnya kapan dibuka",
+  "Perlu laptop",
+  "Claude bayar sendiri",
+];
+---
+
+<div class="chat-widget" data-chat>
+  <button class="chat-launch" type="button" aria-label="Buka chat" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
+    <img src="/mascot.svg?v=4" width="56" height="56" alt="" />
+  </button>
+
+  <section class="chat-panel" id="chat-panel" hidden data-chat-panel aria-label="Chat Wayan Phantom">
+    <header class="chat-head">
+      <h2>Chat Wayan</h2>
+      <button class="chat-close" type="button" aria-label="Tutup chat" data-chat-close>
+        <Icon name="x" size={18} />
+      </button>
+    </header>
+
+    <div class="chat-log" data-chat-log>
+      <p class="chat-bubble chat-bubble-bot">Hai. Tanya aja soal konten pakai Claude atau paket yang segera hadir.</p>
+    </div>
+
+    <div class="chat-suggest" data-chat-suggest>
+      {suggestions.map((item) => (
+        <button type="button" data-chat-question={item}>{item}</button>
+      ))}
+    </div>
+
+    <p class="chat-status" data-chat-status hidden></p>
+
+    <form class="chat-form" data-chat-form>
+      <input id="chat-input" name="message" maxlength="500" autocomplete="off" placeholder="Tulis pertanyaanmu" aria-label="Pesan chat" data-chat-input />
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-chat]");
+    if (!root) return;
+
+    var openBtn = root.querySelector("[data-chat-open]");
+    var closeBtn = root.querySelector("[data-chat-close]");
+    var panel = root.querySelector("[data-chat-panel]");
+    var log = root.querySelector("[data-chat-log]");
+    var form = root.querySelector("[data-chat-form]");
+    var input = root.querySelector("[data-chat-input]");
+    var status = root.querySelector("[data-chat-status]");
+    var suggest = root.querySelector("[data-chat-suggest]");
+    var history = [];
+    var busy = false;
+    var inactive = false;
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("chat-open", open);
+      if (open) {
+        checkReady();
+        input.focus();
+      }
+    }
+
+    function addBubble(text, who) {
+      var node = document.createElement("p");
+      node.className = "chat-bubble chat-bubble-" + who;
+      node.textContent = text;
+      log.appendChild(node);
+      log.scrollTop = log.scrollHeight;
+      return node;
+    }
+
+    function setStatus(text) {
+      status.hidden = !text;
+      status.textContent = text || "";
+    }
+
+    function setInactive(message) {
+      inactive = true;
+      setStatus(message || "Chat lagi belum aktif");
+      input.disabled = true;
+      form.querySelector("button").disabled = true;
+    }
+
+    function checkReady() {
+      fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ check: true }),
+      })
+        .then(function (response) {
+          return response.json().then(function (data) {
+            if (!response.ok) setInactive(data.error || "Chat lagi belum aktif");
+          });
+        })
+        .catch(function () {
+          setStatus("Chat lagi gangguan. Coba lagi sebentar.");
+        });
+    }
+
+    function send(text) {
+      var message = (text || "").trim();
+      if (!message || busy || inactive) return;
+      if (message.length > 500) {
+        setStatus("Pesannya kepanjangan. Maksimal 500 karakter.");
+        return;
+      }
+
+      busy = true;
+      setStatus("");
+      addBubble(message, "user");
+      input.value = "";
+      var typing = addBubble("Lagi ngetik", "bot");
+      typing.classList.add("chat-typing");
+
+      fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ message: message, history: history }),
+      })
+        .then(function (response) {
+          return response.json().then(function (data) {
+            typing.remove();
+            if (!response.ok) {
+              var error = data.error || "Chat lagi gangguan. Coba lagi sebentar.";
+              if (response.status === 503) setInactive(error);
+              else setStatus(error);
+              return;
+            }
+            history.push({ role: "user", text: message });
+            history.push({ role: "model", text: data.reply });
+            if (history.length > 10) history = history.slice(-10);
+            addBubble(data.reply, "bot");
+            if (suggest) suggest.hidden = true;
+          });
+        })
+        .catch(function () {
+          typing.remove();
+          setStatus("Chat lagi gangguan. Coba lagi sebentar.");
+        })
+        .then(function () {
+          busy = false;
+        });
+    }
+
+    openBtn.addEventListener("click", function () {
+      setOpen(panel.hidden);
+    });
+    closeBtn.addEventListener("click", function () {
+      setOpen(false);
+    });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      send(input.value);
+    });
+    root.querySelectorAll("[data-chat-question]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        send(button.getAttribute("data-chat-question"));
+      });
+    });
+  })();
+</script>

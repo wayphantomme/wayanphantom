@@ -1,10 +1,10 @@
 export const site = {
   name: "Wayan Phantom Megaditha",
-  title: "Wayan Phantom · Konten & Video Pakai Claude",
+  title: "Wayan Phantom, konten dan video pakai Claude",
   description:
-    "Belajar bikin konten dan edit video pakai Claude. Alurnya santai, kamu yang cek hasilnya, dan nanti bisa lanjut ke AI automation.",
+    "Aku lagi siapin kelas bikin konten dan edit video pakai Claude. Harganya belum ada. Kalau mau dikabari, DM Instagram.",
   url: "https://wayanphantom.pages.dev/",
-  jobTitle: "Konten dan AI Automation",
+  jobTitle: "Konten dan AI automation",
   n8nCreatorUrl: "https://n8n.io/creators/wayphantomme/",
   linkedinUrl: "https://www.linkedin.com/in/wayphantomme/",
   githubUrl: "https://github.com/wayphantomme",
@@ -28,43 +28,38 @@ export const sameAs = [
 
 export const faqs = [
   {
-    question: "Perlu laptop?",
+    question: "Perlu laptop",
     answer:
-      "Iya. Alur bikin konten dan edit video ini dikerjain di laptop atau komputer. HP bisa dipakai buat buka info dan DM, tapi kerja utamanya di layar yang lebih besar.",
+      "Iya. Kerjaannya di laptop. HP cukup buat baca info atau DM, tapi nulis dan edit lebih enak di layar besar.",
   },
   {
-    question: "Langganan Claude sudah termasuk?",
+    question: "Langganan Claude sudah masuk paket",
     answer:
-      "Belum. Langganan Claude dibayar terpisah ke Anthropic, di luar paket yang nanti dibuka.",
+      "Belum. Claude dibayar sendiri ke Anthropic, terpisah dari kelas yang nanti dibuka.",
   },
   {
-    question: "Harus jago edit atau coding?",
+    question: "Harus jago edit dulu",
     answer:
-      "Nggak harus. Kamu belajar ngasih arahan yang jelas, ngecek hasilnya, lalu merapikan yang masih kurang.",
+      "Nggak harus. Yang dilatih itu cara ngasih arahan, terus ngecek hasilnya sebelum dipakai.",
   },
   {
-    question: "Bisa dipakai di HP?",
+    question: "Bisa dikerjain dari HP",
     answer:
-      "Buat nonton info, bisa. Buat ngerjain konten dan edit video, lebih aman pakai laptop.",
+      "Buat baca, bisa. Buat ngerjain konten dan edit video, pakai laptop.",
   },
   {
-    question: "Pasti dapat penghasilan?",
+    question: "Pasti dapat uang dari kontennya",
     answer:
-      "Nggak ada yang bisa menjanjikan itu. Hasilnya tergantung kontenmu, penonton, dan aturan tiap platform.",
+      "Nggak ada yang bisa janjiin itu. Hasilnya ngikut kontenmu, penonton, sama aturan tiap platform.",
   },
   {
-    question: "Ini resmi dari Anthropic?",
+    question: "Ini kelas resmi dari Anthropic",
     answer:
-      "Bukan. Wayan Phantom nggak berafiliasi dengan Anthropic. Claude cuma tools yang dipakai di alur ini.",
+      "Bukan kelas resmi. Aku nggak kerja sama Anthropic. Claude cuma tools yang dipakai.",
   },
   {
-    question: "Kapan paketnya dibuka?",
+    question: "Kapan paketnya dibuka",
     answer:
-      "Masih segera hadir. Harga dan detail paket belum dibuka. Kalau mau dikabari, DM Instagram @wayphantomme.",
-  },
-  {
-    question: "Nanti cuma soal konten?",
-    answer:
-      "Fokus pertamanya bikin konten dan edit video pakai Claude. Dari situ alurnya bisa melebar ke AI automation yang lebih luas.",
+      "Masih segera hadir. Harganya belum ada. Kalau mau dikabari, DM Instagram @wayphantomme.",
   },
 ] as const;

@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Mascot from "../components/Mascot.astro";
 import { offers } from "../data/offers";
 import { manualCounts } from "../data/social";
 import { site } from "../data/site";
@@ -43,7 +42,7 @@ const tiles = [
 <Base
   lang="id"
   skipLabel="Lewati ke konten"
-  title="Wayan Phantom · AI Automation & Konten"
+  title="Wayan Phantom, konten dan AI automation"
   description="Belajar bikin konten dan edit video pakai Claude, plus AI automation untuk bisnis."
   canonical={site.linktreeUrl}
   image={avatarUrl}
@@ -67,12 +66,12 @@ const tiles = [
         width="112"
         height="112"
       />
-      <Mascot label="Sapa" />
+      <img class="mascot" src="/mascot.svg?v=4" width="36" height="36" alt="" />
     </div>
     <h1 class="linktree-wordmark" aria-label="Wayan Phantom">
       <span aria-hidden="true">&gt;_</span><span class="linktree-wayan" aria-hidden="true">wayan</span><span class="linktree-phantom" aria-hidden="true">phantom</span><span class="linktree-cursor" aria-hidden="true"></span>
     </h1>
-    <p class="linktree-role">KONTEN & AI AUTOMATION</p>
+    <p class="linktree-role">KONTEN DAN AI AUTOMATION</p>
 
     <ul class="linktree-tiles">
       {

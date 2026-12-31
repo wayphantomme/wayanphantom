@@ -1,46 +1,18 @@
 ---
-const cards = [
-  {
-    title: "Naskah dari ide kasar",
-    text: "Topik yang masih berantakan bisa disusun jadi naskah yang lebih enak diikutin.",
-  },
-  {
-    title: "Hook dan caption",
-    text: "Bantu cari kalimat pembuka dan caption yang nyambung sama isi kontennya.",
-  },
-  {
-    title: "Arahan edit video",
-    text: "Kasih catatan soal potongan, jeda, dan bagian yang perlu ditahan atau dipercepat.",
-  },
-  {
-    title: "Format konten pendek",
-    text: "Siapin versi yang cocok buat Reels, TikTok, atau Shorts, sesuai kebutuhanmu.",
-  },
-  {
-    title: "Checklist sebelum posting",
-    text: "Cek lagi judul, caption, dan bagian yang masih janggal sebelum kamu unggah.",
-  },
-  {
-    title: "Alur yang bisa dipakai lagi",
-    text: "Begitu polanya ketemu, cara kerjanya bisa diulang. Nanti juga bisa melebar ke AI automation.",
-  },
-];
 ---
 
-<section class="section" id="isi">
+<section class="section section-soft" id="isi">
   <div class="wrap">
-    <p class="eyebrow">Yang bisa dikerjain</p>
-    <h2>Konten dan edit video, dibantu Claude.</h2>
-    <p class="section-lead">Fokusnya kerjaan yang biasanya makan waktu: nyusun, nulis, lalu merapikan.</p>
-    <ul class="cards">
-      {
-        cards.map((card) => (
-          <li class="card">
-            <h3>{card.title}</h3>
-            <p>{card.text}</p>
-          </li>
-        ))
-      }
+    <h2>Yang biasanya<br /><span class="h2-accent">makan waktu</span></h2>
+    <p class="section-lead">
+      Naskah, caption, sama edit sering dikerjain kepisah. Di kelas nanti, Claude dipakai buat bantu bagian itu.
+      Kamu tetap yang milih mana yang layak dipakai.
+    </p>
+    <ul class="plain-list">
+      <li>Naskah dari ide yang masih kasar</li>
+      <li>Caption yang nyambung sama videonya</li>
+      <li>Catatan bagian mana yang dipotong</li>
+      <li>Versi buat Reels atau TikTok</li>
     </ul>
   </div>
 </section>

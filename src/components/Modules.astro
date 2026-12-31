@@ -1,64 +1,17 @@
 ---
-const modules = [
-  {
-    kicker: "Pengantar",
-    title: "Siap-siap dulu",
-    items: [
-      "Kenalan sama Claude dan cara mulai",
-      "Yang perlu disiapin di laptop",
-      "Cara ngasih arahan yang lebih jelas",
-      "Cara ngecek hasil sebelum dipakai",
-    ],
-  },
-  {
-    kicker: "Modul 1",
-    title: "Bikin konten",
-    items: [
-      "Dari ide kasar ke naskah",
-      "Hook, isi, dan penutup",
-      "Caption yang nyambung sama konten",
-    ],
-  },
-  {
-    kicker: "Modul 2",
-    title: "Edit video",
-    items: [
-      "Arahan potongan dan ritme",
-      "Caption dan bagian yang perlu dicek",
-      "Versi untuk konten pendek",
-    ],
-  },
-  {
-    kicker: "Nanti",
-    title: "Lanjut ke AI automation",
-    items: [
-      "Pola kerja yang bisa diulang",
-      "Bagian mana yang bisa dibantu tools lain",
-      "Tetap ada cek manusia sebelum dipakai",
-    ],
-  },
+const items = [
+  "Kenalan sama Claude dan yang perlu disiapin di laptop",
+  "Dari ide kasar ke naskah",
+  "Arahan edit, caption, sama cek sebelum diunggah",
+  "Kalau polanya sudah ketemu, baru dibawa ke kerjaan automation yang lain",
 ];
 ---
 
 <section class="section" id="modul">
-  <div class="wrap">
-    <p class="eyebrow">Isi belajarnya</p>
-    <h2>Yang bakal kamu pelajari</h2>
-    <p class="section-lead">Urut dari setup, lalu konten dan edit video. Setelah itu baru melebar ke automation.</p>
-    <div class="modules">
-      {
-        modules.map((mod) => (
-          <article class="module-card">
-            <p class="compare-label">{mod.kicker}</p>
-            <h3>{mod.title}</h3>
-            <ul>
-              {mod.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
-    </div>
+  <div class="wrap narrow-block">
+    <h2>Yang bakal<br /><span class="h2-accent">dipelajari</span></h2>
+    <ol class="learn-list">
+      {items.map((item) => <li>{item}</li>)}
+    </ol>
   </div>
 </section>

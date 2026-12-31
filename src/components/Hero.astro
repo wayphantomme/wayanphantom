@@ -2,33 +2,29 @@
 import { site } from "../data/site";
 
 const jobs = [
-  { label: "Ide dan angle konten", state: "selesai" },
-  { label: "Naskah dan urutan bagian", state: "selesai" },
-  { label: "Potongan, caption, dan ritme edit", state: "lagi dikerjain…" },
-  { label: "Cek format konten pendek", state: "antre" },
-  { label: "Siap kamu review", state: "antre" },
+  { label: "Ide kontennya", state: "selesai" },
+  { label: "Naskah kasar", state: "selesai" },
+  { label: "Potongan dan caption", state: "lagi dikerjain" },
+  { label: "Cek sebelum diunggah", state: "antre" },
 ];
 ---
 
 <section class="hero" id="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker">Segera hadir · konten & video</p>
-      <h1>Bikin konten dan edit video, tinggal arahin Claude.</h1>
-      <p class="lead">
-        Kamu bawa ide atau bahan mentah. Claude bantu susun naskah, rapikan alur, dan bantu proses edit.
-        Yang ngecek dan mutusin hasilnya tetap kamu.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href={site.instagramUrl} target="_blank" rel="noopener">DM Instagram</a>
-        <a class="btn btn-secondary" href="#alur">Lihat alurnya</a>
-      </div>
+  <div class="wrap hero-stack">
+    <h1>Bikin konten sama edit video, <mark>Claude</mark> yang bantu.</h1>
+    <p class="lead">
+      Aku lagi siapin kelasnya. Kamu bawa ide, Claude bantu naskah, potongan, sama caption.
+      Yang dicek terakhir tetap kamu.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={site.instagramUrl} target="_blank" rel="noopener">DM Instagram</a>
+      <a class="btn btn-secondary" href="#alur">Lihat caranya</a>
     </div>
 
     <div class="progress-card" data-progress>
       <div class="progress-bar">
         <span class="progress-dot" aria-hidden="true"></span>
-        <b>Claude lagi ngerjain...</b>
+        <b>Claude lagi ngerjain</b>
       </div>
       <ol class="progress-list">
         {
@@ -58,7 +54,7 @@ const jobs = [
     var rows = Array.prototype.slice.call(card.querySelectorAll("[data-progress-row]"));
     if (!rows.length) return;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var labels = ["antre", "lagi dikerjain…", "selesai"];
+    var labels = ["antre", "lagi dikerjain", "selesai"];
     var step = 2;
 
     function paint(active) {

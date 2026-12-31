@@ -1,7 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+  <style>
+    .eye {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .face { opacity: 0; visibility: hidden; }
+    .face-open { opacity: 1; visibility: visible; animation: face-open 12s infinite; }
+    .face-blink { animation: face-blink 12s infinite; }
+    .face-shut { animation: face-shut 12s infinite; }
+    .face-wink-right { animation: face-wink-right 12s infinite; }
+    .face-wink-left { animation: face-wink-left 12s infinite; }
+    .face-bars { animation: face-bars 12s infinite; }
+    @keyframes face-open {
+      0%, 19.9%, 21.3%, 28.2%, 36.7%, 44.9%, 53.3%, 61.6%, 69.9%, 78.2%, 100% { opacity: 1; visibility: visible; }
+      20%, 21.2%, 28.3%, 36.6%, 45%, 53.2%, 61.7%, 69.8%, 78.3%, 86.6% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes face-blink {
+      0%, 19.9%, 21.3%, 100% { opacity: 0; visibility: hidden; }
+      20%, 21.2% { opacity: 1; visibility: visible; }
+    }
+    @keyframes face-shut {
+      0%, 28.2%, 36.7%, 100% { opacity: 0; visibility: hidden; }
+      28.3%, 36.6% { opacity: 1; visibility: visible; }
+    }
+    @keyframes face-wink-right {
+      0%, 44.9%, 53.3%, 100% { opacity: 0; visibility: hidden; }
+      45%, 53.2% { opacity: 1; visibility: visible; }
+    }
+    @keyframes face-wink-left {
+      0%, 61.6%, 69.9%, 100% { opacity: 0; visibility: hidden; }
+      61.7%, 69.8% { opacity: 1; visibility: visible; }
+    }
+    @keyframes face-bars {
+      0%, 78.2%, 86.6%, 100% { opacity: 0; visibility: hidden; }
+      78.3%, 86.6% { opacity: 1; visibility: visible; }
+    }
+  </style>
   <circle cx="50" cy="50" r="34" fill="#0c0c0e"/>
-  <g fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+  <g class="eye face face-open" data-face="open">
     <path d="M32 43 L42 50 L32 57"/>
     <path d="M68 43 L58 50 L68 57"/>
+  </g>
+  <g class="eye face face-blink" data-face="blink">
+    <path d="M31 50 L43 50"/>
+    <path d="M57 50 L69 50"/>
+  </g>
+  <g class="eye face face-shut" data-face="shut">
+    <path d="M31 50 L43 50"/>
+    <path d="M57 50 L69 50"/>
+  </g>
+  <g class="eye face face-wink-right" data-face="wink-right">
+    <path d="M32 43 L42 50 L32 57"/>
+    <path d="M57 50 L69 50"/>
+  </g>
+  <g class="eye face face-wink-left" data-face="wink-left">
+    <path d="M31 50 L43 50"/>
+    <path d="M68 43 L58 50 L68 57"/>
+  </g>
+  <g class="eye face face-bars" data-face="bars">
+    <path d="M37 42 L37 58"/>
+    <path d="M63 42 L63 58"/>
   </g>
 </svg>

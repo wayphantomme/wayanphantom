@@ -4,7 +4,7 @@ interface Props {
   label?: string;
 }
 
-const { nav = false, label = "Say hi" } = Astro.props;
+const { nav = false, label = "Sapa" } = Astro.props;
 const Tag = nav ? "span" : "button";
 ---
 
@@ -18,23 +18,27 @@ const Tag = nav ? "span" : "button";
 >
   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
     <circle cx="50" cy="50" r="34" fill="#0c0c0e"></circle>
-    <g class="mascot-face" data-face="default">
+    <g class="mascot-face is-active" data-face="default">
       <path d="M32 43 L42 50 L32 57"></path>
       <path d="M68 43 L58 50 L68 57"></path>
     </g>
-    <g class="mascot-face" data-face="blink" hidden>
+    <g class="mascot-face" data-face="blink">
       <path d="M31 50 L43 50"></path>
       <path d="M57 50 L69 50"></path>
     </g>
-    <g class="mascot-face" data-face="wink-right" hidden>
+    <g class="mascot-face" data-face="shut">
+      <path d="M31 50 L43 50"></path>
+      <path d="M57 50 L69 50"></path>
+    </g>
+    <g class="mascot-face" data-face="wink-right">
       <path d="M32 43 L42 50 L32 57"></path>
       <path d="M57 50 L69 50"></path>
     </g>
-    <g class="mascot-face" data-face="wink-left" hidden>
+    <g class="mascot-face" data-face="wink-left">
       <path d="M31 50 L43 50"></path>
       <path d="M68 43 L58 50 L68 57"></path>
     </g>
-    <g class="mascot-face" data-face="bars" hidden>
+    <g class="mascot-face" data-face="bars">
       <path d="M37 42 L37 58"></path>
       <path d="M63 42 L63 58"></path>
     </g>
@@ -43,6 +47,8 @@ const Tag = nav ? "span" : "button";
 
 <script is:inline>
   (function () {
+    var expressions = ["blink", "shut", "wink-right", "wink-left", "bars"];
+
     function boot() {
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -51,80 +57,58 @@ const Tag = nav ? "span" : "button";
         root.setAttribute("data-mascot-ready", "true");
         root.classList.add("mascot-live");
 
-      var faces = root.querySelectorAll("[data-face]");
-      var cycle = 0;
-      var busy = false;
-      var isNav = root.getAttribute("data-mascot-nav") === "true";
+        var faces = root.querySelectorAll("[data-face]");
+        var step = 0;
+        var busy = false;
+        var isNav = root.getAttribute("data-mascot-nav") === "true";
 
-      function show(name) {
-        faces.forEach(function (face) {
-          face.hidden = face.getAttribute("data-face") !== name;
-        });
-      }
+        function show(name) {
+          faces.forEach(function (face) {
+            var active = face.getAttribute("data-face") === name;
+            face.classList.toggle("is-active", active);
+            face.toggleAttribute("hidden", !active);
+          });
+        }
 
-      function later(ms, fn) {
-        window.setTimeout(fn, ms);
-      }
+        function later(ms, fn) {
+          window.setTimeout(fn, ms);
+        }
 
-      function scheduleIdle() {
-        var wait = 3500 + Math.random() * 1500;
-        later(wait, function () {
-          if (busy) {
-            scheduleIdle();
-            return;
-          }
-          cycle += 1;
-          if (cycle % 3 === 0) {
-            var pick = Math.floor(Math.random() * 3);
-            if (pick === 0) {
-              show("wink-right");
-              later(400, function () {
-                show("default");
-                scheduleIdle();
-              });
+        function scheduleIdle() {
+          var wait = 2500 + Math.random() * 1000;
+          later(wait, function () {
+            if (busy) {
+              scheduleIdle();
               return;
             }
-            if (pick === 1) {
-              show("wink-left");
-              later(400, function () {
-                show("default");
-                scheduleIdle();
-              });
-              return;
-            }
-            show("bars");
-            later(900, function () {
+            var name = expressions[step % expressions.length];
+            step += 1;
+            show(name);
+            later(name === "blink" ? 150 : 1000, function () {
               show("default");
               scheduleIdle();
             });
-            return;
-          }
-          show("blink");
-          later(180, function () {
-            show("default");
-            scheduleIdle();
           });
-        });
-      }
+        }
 
-      if (!isNav) {
-        root.addEventListener("click", function () {
-          busy = true;
-          if (!reduceMotion) {
-            root.classList.remove("is-bounce");
-            void root.offsetWidth;
-            root.classList.add("is-bounce");
-            later(250, function () {
+        if (!isNav) {
+          root.addEventListener("click", function () {
+            busy = true;
+            if (!reduceMotion) {
               root.classList.remove("is-bounce");
+              void root.offsetWidth;
+              root.classList.add("is-bounce");
+              later(250, function () {
+                root.classList.remove("is-bounce");
+              });
+            }
+            show("blink");
+            later(150, function () {
+              show("default");
+              busy = false;
             });
-          }
-          show("blink");
-          later(180, function () {
-            show("default");
-            busy = false;
           });
-        });
-      }
+        }
 
         show("default");
         scheduleIdle();
@@ -136,5 +120,6 @@ const Tag = nav ? "span" : "button";
     } else {
       boot();
     }
+    document.addEventListener("astro:page-load", boot);
   })();
 </script>

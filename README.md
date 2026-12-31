@@ -10,6 +10,7 @@ Set these Cloudflare Pages secrets for Production (and Preview if you want count
 
 - `REPLIZ_ACCESS_KEY`
 - `REPLIZ_SECRET_KEY`
+- `GEMINI_API_KEY` for the home-page chat. The Pages Function `POST /api/chat` reads this on the server only. If it is missing, the chat replies `Chat lagi belum aktif`.
 
 If the secrets are missing, `/api/stats` still returns the last stored numbers, or an empty object, with HTTP 200.
 

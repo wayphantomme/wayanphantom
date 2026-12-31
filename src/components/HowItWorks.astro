@@ -1,38 +1,39 @@
 ---
+import Icon from "./Icon.astro";
+
 const steps = [
   {
-    icon: "💡",
-    title: "Tulis ide atau topikmu",
-    text: "Kasih bahan kasar: mau bahas apa, buat siapa, dan mau dipakai di mana.",
+    icon: "lightbulb",
+    title: "Tulis idenya dulu",
+    text: "Mau bahas apa, buat siapa, mau diunggah di mana.",
   },
   {
-    icon: "🧩",
-    title: "Susun alurnya bareng Claude",
-    text: "Claude bantu pecah ide jadi naskah dan urutan bagian yang lebih rapi.",
+    icon: "pencil",
+    title: "Susun bareng Claude",
+    text: "Ide kasar jadi naskah yang lebih gampang diikutin.",
   },
   {
-    icon: "✂️",
-    title: "Rapikan edit videonya",
-    text: "Kasih arahan soal potongan, caption, dan ritme. Kamu tetap yang ngecek.",
+    icon: "scissors",
+    title: "Rapikan editnya",
+    text: "Kasih arahan potongan sama caption. Kamu yang ngecek.",
   },
   {
-    icon: "✅",
-    title: "Cek, sesuaikan, baru posting",
-    text: "Lihat lagi hasilnya, betulin yang kurang, lalu kamu yang putusin mau diunggah atau belum.",
+    icon: "check",
+    title: "Baru diputusin mau diunggah",
+    text: "Kalau masih janggal, dibetulin dulu.",
   },
 ];
 ---
 
-<section class="section section-soft" id="alur">
+<section class="section" id="alur">
   <div class="wrap">
-    <p class="eyebrow">Alurnya</p>
-    <h2>Empat langkah dari ide kasar ke konten yang siap dicek.</h2>
-    <p class="section-lead">Nggak perlu loncat-loncat. Ikutin urutan yang sama tiap kali mau bikin.</p>
-    <ol class="steps">
+    <h2>Caranya<br /><span class="h2-accent">kira kira begini</span></h2>
+    <ol class="plain-steps">
       {
-        steps.map((step) => (
-          <li class="step">
-            <span class="step-icon" aria-hidden="true">{step.icon}</span>
+        steps.map((step, index) => (
+          <li>
+            <span class="step-num">{index + 1}</span>
+            <Icon name={step.icon} />
             <div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>

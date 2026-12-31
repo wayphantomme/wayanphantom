@@ -15,3 +15,9 @@ export const socialStats = sqliteTable("social_stats", {
   count: integer("count").notNull(),
   fetchedAt: integer("fetched_at").notNull(),
 });
+
+export const chatRate = sqliteTable("chat_rate", {
+  ip: text("ip").primaryKey(),
+  windowStart: integer("window_start").notNull(),
+  count: integer("count").notNull(),
+});
