@@ -86,12 +86,14 @@ const tiles = [
     {
       offers.length > 0 && (
         <section class="linktree-offers" aria-label="Offers">
-          {offers.map((offer, index) => (
+          {offers.map((offer) => (
             <article class="linktree-offer">
               <a
                 class="linktree-offer-link"
                 href={offer.url}
-                data-slug={`offer-${index + 1}`}
+                data-slug={offer.slug}
+                target="_blank"
+                rel={offer.sponsored ? "noopener sponsored" : "noopener"}
               >
                 {offer.badge && <span class="linktree-offer-badge">{offer.badge}</span>}
                 <strong>{offer.title}</strong>
