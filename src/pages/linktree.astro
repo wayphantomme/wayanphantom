@@ -41,8 +41,10 @@ const tiles = [
 ---
 
 <Base
-  title="Wayan Phantom Megaditha · Links"
-  description="AI Automation Specialist and n8n Verified Creator. Find Wayan Phantom Megaditha on Instagram, TikTok, YouTube, and X."
+  lang="id"
+  skipLabel="Lewati ke konten"
+  title="Wayan Phantom · AI Automation & Konten"
+  description="Belajar bikin konten dan edit video pakai Claude, plus AI automation untuk bisnis."
   canonical={site.linktreeUrl}
   image={avatarUrl}
 >
@@ -65,12 +67,12 @@ const tiles = [
         width="112"
         height="112"
       />
-      <Mascot />
+      <Mascot label="Sapa" />
     </div>
     <h1 class="linktree-wordmark" aria-label="Wayan Phantom">
       <span aria-hidden="true">&gt;_</span><span class="linktree-wayan" aria-hidden="true">wayan</span><span class="linktree-phantom" aria-hidden="true">phantom</span><span class="linktree-cursor" aria-hidden="true"></span>
     </h1>
-    <p class="linktree-role">AI Automation Specialist</p>
+    <p class="linktree-role">KONTEN & AI AUTOMATION</p>
 
     <ul class="linktree-tiles">
       {
@@ -117,7 +119,7 @@ const tiles = [
 
     {
       offers.length > 0 && (
-        <section class="linktree-offers" aria-label="Offers">
+        <section class="linktree-offers" aria-label="Penawaran">
           {offers.map((offer) => (
             <article class="linktree-offer">
               <a
@@ -143,7 +145,7 @@ const tiles = [
                     type="button"
                     data-copy={offer.code}
                   >
-                    Use code <b>{offer.code}</b>
+                    Pakai kode <b>{offer.code}</b>
                   </button>
                 ) : (
                   <span>{offer.subtitle}</span>
@@ -156,7 +158,7 @@ const tiles = [
     }
 
     <p class="linktree-footer">
-      <a href={site.url} data-slug="home">wayanphantom.pages.dev</a>
+      <a href={site.url} data-slug="home" aria-label="Beranda">wayanphantom.pages.dev</a>
     </p>
   </main>
 </Base>
@@ -217,7 +219,7 @@ const tiles = [
         if (!code || !navigator.clipboard) return;
         var original = button.innerHTML;
         navigator.clipboard.writeText(code).then(function () {
-          button.textContent = "Copied!";
+          button.textContent = "Tersalin!";
           window.setTimeout(function () {
             button.innerHTML = original;
           }, 1400);

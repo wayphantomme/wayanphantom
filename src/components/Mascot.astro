@@ -1,16 +1,17 @@
 ---
 interface Props {
   nav?: boolean;
+  label?: string;
 }
 
-const { nav = false } = Astro.props;
+const { nav = false, label = "Say hi" } = Astro.props;
 const Tag = nav ? "span" : "button";
 ---
 
 <Tag
   class:list={["mascot", nav && "mascot-nav"]}
   type={nav ? undefined : "button"}
-  aria-label={nav ? undefined : "Say hi"}
+  aria-label={nav ? undefined : label}
   aria-hidden={nav ? "true" : undefined}
   data-mascot
   data-mascot-nav={nav ? "true" : undefined}

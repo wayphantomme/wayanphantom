@@ -8,6 +8,8 @@ interface Props {
   canonical?: string;
   noindex?: boolean;
   image?: string;
+  lang?: string;
+  skipLabel?: string;
 }
 
 const {
@@ -16,11 +18,13 @@ const {
   canonical = site.url,
   noindex = false,
   image,
+  lang = "en",
+  skipLabel = "Skip to content",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,7 +55,7 @@ const {
     <slot name="jsonld" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{skipLabel}</a>
     <slot />
   </body>
 </html>
