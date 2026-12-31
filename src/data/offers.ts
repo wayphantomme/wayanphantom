@@ -20,7 +20,7 @@ export const offers: Offer[] = [
   },
   {
     slug: "yapp",
-    title: "Sesi satu lawan satu",
+    title: "Sesi coaching 1on1",
     subtitle: "Sesi strategi berbayar",
     url: "https://yapp.ink/wayphantomme",
     logo: "/logos/yapp.png",
