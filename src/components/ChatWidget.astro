@@ -11,8 +11,9 @@ const suggestions = [
 <div class="chat-widget" data-chat>
   <button class="chat-launch" type="button" aria-label="Buka chat" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
     <img class="chat-launch-mascot" src="/mascot.svg?v=5" width="56" height="56" alt="" />
-    <span class="chat-launch-x" aria-hidden="true"><Icon name="x" size={22} /></span>
   </button>
+
+  <div class="chat-backdrop" data-chat-backdrop hidden></div>
 
   <section class="chat-panel" id="chat-panel" hidden data-chat-panel aria-label="Chat Wayan">
     <header class="chat-head">
@@ -58,6 +59,8 @@ const suggestions = [
     var openBtn = root.querySelector("[data-chat-open]");
     var closeBtn = root.querySelector("[data-chat-close]");
     var panel = root.querySelector("[data-chat-panel]");
+    var backdrop = root.querySelector("[data-chat-backdrop]");
+    var savedY = 0;
     var log = root.querySelector("[data-chat-log]");
     var form = root.querySelector("[data-chat-form]");
     var input = root.querySelector("[data-chat-input]");
@@ -72,15 +75,52 @@ const suggestions = [
       sendBtn.disabled = inactive || busy || !input.value.trim();
     }
 
+    function updateBubbleTheme() {
+      if (!openBtn || panel && !panel.hidden) return;
+      var rect = openBtn.getBoundingClientRect();
+      var stack = document.elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      var dark = false;
+      for (var i = 0; i < stack.length; i++) {
+        var node = stack[i];
+        if (root.contains(node)) continue;
+        if (node.closest && node.closest('[data-theme="dark"]')) {
+          dark = true;
+          break;
+        }
+      }
+      openBtn.classList.toggle("is-on-dark", dark);
+    }
+
+    function lockScroll() {
+      savedY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.position = "fixed";
+      document.body.style.top = "-" + savedY + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+
+    function unlockScroll() {
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      window.scrollTo(0, savedY);
+    }
+
     function setOpen(open) {
       panel.hidden = !open;
+      if (backdrop) backdrop.hidden = !open;
       root.classList.toggle("is-open", open);
       openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      openBtn.setAttribute("aria-label", open ? "Tutup chat" : "Buka chat");
+      openBtn.setAttribute("aria-label", "Buka chat");
       document.body.classList.toggle("chat-open", open);
       if (open) {
+        lockScroll();
         checkReady();
-        input.focus();
+      } else {
+        unlockScroll();
       }
     }
 
@@ -192,6 +232,11 @@ const suggestions = [
     closeBtn.addEventListener("click", function () {
       setOpen(false);
     });
+    if (backdrop) {
+      backdrop.addEventListener("click", function () {
+        setOpen(false);
+      });
+    }
     input.addEventListener("input", syncSend);
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -203,5 +248,8 @@ const suggestions = [
       });
     });
     syncSend();
+    updateBubbleTheme();
+    window.addEventListener("scroll", updateBubbleTheme, { passive: true });
+    window.addEventListener("resize", updateBubbleTheme);
   })();
 </script>
