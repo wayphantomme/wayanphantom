@@ -1042,6 +1042,11 @@ body.chat-open {
   color: #ffffff;
 }
 
+.chat-launch-x .icon,
+.chat-form button .icon {
+  color: #ffffff;
+}
+
 .chat-widget.is-open .chat-launch-mascot {
   display: none;
 }
@@ -1266,8 +1271,14 @@ body.chat-open {
 }
 
 .chat-form button:disabled {
-  opacity: 0.35;
+  opacity: 1;
+  background: #111111;
+  color: #ffffff;
   cursor: not-allowed;
+}
+
+.chat-form button:disabled .icon {
+  opacity: 0.55;
 }
 
 .chat-note {
