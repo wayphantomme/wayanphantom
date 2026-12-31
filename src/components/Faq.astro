@@ -2,10 +2,10 @@
 import { faqs, site } from "../data/site";
 ---
 
-<section class="section" id="faq">
+<section class="section section-soft" id="faq">
   <div class="wrap">
-    <h2>Yang sering<br /><span class="h2-accent">ditanya</span></h2>
-    <div class="faq">
+    <h2>Yang sering ditanya</h2>
+    <div class="faq section-body">
       {
         faqs.map((item, index) => (
           <details open={index === 0}>

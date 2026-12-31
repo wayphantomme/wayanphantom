@@ -10,26 +10,26 @@ const suggestions = [
 
 <div class="chat-widget" data-chat>
   <button class="chat-launch" type="button" aria-label="Buka chat" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
-    <img class="chat-launch-mascot" src="/mascot.svg?v=5" width="56" height="56" alt="" />
+    <img class="chat-launch-mascot" src="/mascot.svg?v=5" width="24" height="24" alt="" />
   </button>
 
   <div class="chat-backdrop" data-chat-backdrop hidden></div>
 
   <section class="chat-panel" id="chat-panel" hidden data-chat-panel aria-label="Chat Wayan">
     <header class="chat-head">
-      <img class="chat-avatar" src="/mascot.svg?v=5" width="36" height="36" alt="" />
+      <img class="chat-avatar" src="/mascot.svg?v=5" width="32" height="32" alt="" />
       <div>
         <h2>Wayan</h2>
         <p class="chat-sub"><span class="chat-dot-live" aria-hidden="true"></span>Asisten AI, dijawab otomatis</p>
       </div>
       <button class="chat-close" type="button" aria-label="Tutup chat" data-chat-close>
-        <Icon name="x" size={20} />
+        <Icon name="x" size={18} />
       </button>
     </header>
 
     <div class="chat-log" data-chat-log>
       <div class="chat-empty" data-chat-empty>
-        <img src="/mascot.svg?v=5" width="72" height="72" alt="" />
+        <img src="/mascot.svg?v=5" width="44" height="44" alt="" />
         <p>Tanya soal konten pakai Claude</p>
         <div class="chat-suggest" data-chat-suggest>
           {suggestions.map((item) => (
@@ -131,8 +131,8 @@ const suggestions = [
         var avatar = document.createElement("img");
         avatar.src = "/mascot.svg?v=5";
         avatar.alt = "";
-        avatar.width = 24;
-        avatar.height = 24;
+        avatar.width = 20;
+        avatar.height = 20;
         row.appendChild(avatar);
       }
       var node = document.createElement("p");

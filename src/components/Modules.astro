@@ -7,11 +7,12 @@ const items = [
 ];
 ---
 
-<section class="section" id="modul">
-  <div class="wrap narrow-block">
-    <h2>Yang bakal<br /><span class="h2-accent">dipelajari</span></h2>
-    <ol class="learn-list">
-      {items.map((item) => <li>{item}</li>)}
+<section class="section section-soft" id="modul">
+  <div class="wrap">
+    <h2>Yang bakal dipelajari</h2>
+    <p class="section-lead">Urutannya dari setup, lalu naskah, edit, dan kerjaan yang bisa diulang.</p>
+    <ol class="row-card section-body numbered">
+      {items.map((item) => <li><span>{item}</span></li>)}
     </ol>
   </div>
 </section>

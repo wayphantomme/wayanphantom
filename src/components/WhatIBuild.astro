@@ -1,18 +1,30 @@
 ---
+import Icon from "./Icon.astro";
+
+const items = [
+  { icon: "pencil", text: "Naskah dari ide yang masih kasar" },
+  { icon: "message-circle", text: "Caption yang nyambung sama videonya" },
+  { icon: "scissors", text: "Catatan bagian mana yang dipotong" },
+  { icon: "check", text: "Versi buat Reels atau TikTok" },
+];
 ---
 
-<section class="section section-soft" id="isi">
+<section class="section" id="isi">
   <div class="wrap">
-    <h2>Yang biasanya<br /><span class="h2-accent">makan waktu</span></h2>
+    <h2>Yang biasanya makan waktu</h2>
     <p class="section-lead">
       Naskah, caption, sama edit sering dikerjain kepisah. Di kelas nanti, Claude dipakai buat bantu bagian itu.
       Kamu tetap yang milih mana yang layak dipakai.
     </p>
-    <ul class="plain-list">
-      <li>Naskah dari ide yang masih kasar</li>
-      <li>Caption yang nyambung sama videonya</li>
-      <li>Catatan bagian mana yang dipotong</li>
-      <li>Versi buat Reels atau TikTok</li>
+    <ul class="row-card section-body">
+      {
+        items.map((item) => (
+          <li>
+            <Icon name={item.icon} />
+            <span>{item.text}</span>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </section>
