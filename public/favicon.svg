@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WP">
-  <rect width="64" height="64" rx="14" fill="#111111"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">WP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="34" fill="#0c0c0e"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 43 L42 50 L32 57"/>
+    <path d="M68 43 L58 50 L68 57"/>
+  </g>
 </svg>

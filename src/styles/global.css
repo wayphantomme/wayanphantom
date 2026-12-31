@@ -85,16 +85,17 @@ summary:focus-visible {
   font-weight: 700;
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  letter-spacing: 0.02em;
+.brand .mascot-nav {
+  position: static;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.brand:hover .mascot-nav {
+  transform: scale(1.08);
 }
 
 .nav {
@@ -713,7 +714,8 @@ body:has(.linktree) button:focus-visible {
   }
 
   .btn:hover,
-  .linktree-tile:hover {
+  .linktree-tile:hover,
+  .brand:hover .mascot-nav {
     transform: none;
   }
 

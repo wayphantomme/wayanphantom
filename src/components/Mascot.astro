@@ -1,7 +1,20 @@
 ---
+interface Props {
+  nav?: boolean;
+}
+
+const { nav = false } = Astro.props;
+const Tag = nav ? "span" : "button";
 ---
 
-<button class="mascot" type="button" aria-label="Say hi" data-mascot>
+<Tag
+  class:list={["mascot", nav && "mascot-nav"]}
+  type={nav ? undefined : "button"}
+  aria-label={nav ? undefined : "Say hi"}
+  aria-hidden={nav ? "true" : undefined}
+  data-mascot
+  data-mascot-nav={nav ? "true" : undefined}
+>
   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
     <circle cx="50" cy="50" r="34" fill="#0c0c0e"></circle>
     <g class="mascot-face" data-face="default">
@@ -25,88 +38,94 @@
       <path d="M63 42 L63 58"></path>
     </g>
   </svg>
-</button>
+</Tag>
 
 <script is:inline>
   (function () {
-    var root = document.querySelector("[data-mascot]");
-    if (!root) return;
-
-    var faces = root.querySelectorAll("[data-face]");
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var cycle = 0;
-    var busy = false;
 
-    function show(name) {
-      faces.forEach(function (face) {
-        face.hidden = face.getAttribute("data-face") !== name;
-      });
-    }
+    document.querySelectorAll("[data-mascot]").forEach(function (root) {
+      if (root.getAttribute("data-mascot-ready") === "true") return;
+      root.setAttribute("data-mascot-ready", "true");
 
-    function later(ms, fn) {
-      window.setTimeout(fn, ms);
-    }
+      var faces = root.querySelectorAll("[data-face]");
+      var cycle = 0;
+      var busy = false;
+      var isNav = root.getAttribute("data-mascot-nav") === "true";
 
-    function scheduleIdle() {
-      if (reduceMotion) return;
-      var wait = 3500 + Math.random() * 1500;
-      later(wait, function () {
-        if (busy) {
-          scheduleIdle();
-          return;
-        }
-        cycle += 1;
-        if (cycle % 3 === 0) {
-          var pick = Math.floor(Math.random() * 3);
-          if (pick === 0) {
-            show("wink-right");
-            later(400, function () {
+      function show(name) {
+        faces.forEach(function (face) {
+          face.hidden = face.getAttribute("data-face") !== name;
+        });
+      }
+
+      function later(ms, fn) {
+        window.setTimeout(fn, ms);
+      }
+
+      function scheduleIdle() {
+        if (reduceMotion) return;
+        var wait = 3500 + Math.random() * 1500;
+        later(wait, function () {
+          if (busy) {
+            scheduleIdle();
+            return;
+          }
+          cycle += 1;
+          if (cycle % 3 === 0) {
+            var pick = Math.floor(Math.random() * 3);
+            if (pick === 0) {
+              show("wink-right");
+              later(400, function () {
+                show("default");
+                scheduleIdle();
+              });
+              return;
+            }
+            if (pick === 1) {
+              show("wink-left");
+              later(400, function () {
+                show("default");
+                scheduleIdle();
+              });
+              return;
+            }
+            show("bars");
+            later(900, function () {
               show("default");
               scheduleIdle();
             });
             return;
           }
-          if (pick === 1) {
-            show("wink-left");
-            later(400, function () {
-              show("default");
-              scheduleIdle();
-            });
-            return;
-          }
-          show("bars");
-          later(900, function () {
+          show("blink");
+          later(180, function () {
             show("default");
             scheduleIdle();
           });
-          return;
-        }
-        show("blink");
-        later(180, function () {
-          show("default");
-          scheduleIdle();
-        });
-      });
-    }
-
-    root.addEventListener("click", function () {
-      busy = true;
-      if (!reduceMotion) {
-        root.classList.remove("is-bounce");
-        void root.offsetWidth;
-        root.classList.add("is-bounce");
-        later(250, function () {
-          root.classList.remove("is-bounce");
         });
       }
-      show("blink");
-      later(180, function () {
-        show("default");
-        busy = false;
-      });
-    });
 
-    show("default");
-    scheduleIdle();
+      if (!isNav) {
+        root.addEventListener("click", function () {
+          busy = true;
+          if (!reduceMotion) {
+            root.classList.remove("is-bounce");
+            void root.offsetWidth;
+            root.classList.add("is-bounce");
+            later(250, function () {
+              root.classList.remove("is-bounce");
+            });
+          }
+          show("blink");
+          later(180, function () {
+            show("default");
+            busy = false;
+          });
+        });
+      }
+
+      show("default");
+      scheduleIdle();
+    });
   })();
 </script>
