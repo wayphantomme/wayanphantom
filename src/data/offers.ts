@@ -13,7 +13,7 @@ export const offers: Offer[] = [
     slug: "hostinger",
     title: "Hostinger VPS: up to 20% off",
     subtitle: "Self-host n8n and AI agents. Use my code at checkout.",
-    url: "https://www.hostinger.com/",
+    url: "https://www.hostinger.com/id?REFERRALCODE=WAYPHANTOMME",
     code: "WAYPHANTOMME",
     badge: "Promo code",
     sponsored: true,
