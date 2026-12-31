@@ -3,8 +3,8 @@ name = "wayanphantom"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-31"
 
-# D1 is already created. Binding DB is ready for future Pages Functions.
-# The current site is static and does not query this database.
+# D1 is already created. Pages Functions use binding DB for social stats and link clicks.
+# Astro pages stay static; only /api/* runs as a Function.
 [[d1_databases]]
 binding = "DB"
 database_name = "wayanphantom-db"

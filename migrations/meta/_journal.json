@@ -8,6 +8,13 @@
       "when": 1798728582709,
       "tag": "0000_colorful_the_hunter",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798729329262,
+      "tag": "0001_wandering_sway",
+      "breakpoints": true
     }
   ]
 }

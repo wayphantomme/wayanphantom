@@ -12,8 +12,7 @@ import { faqs, site } from "../data/site";
             <summary>{item.question}</summary>
             {item.question === "How do we start?" ? (
               <p>
-                Send a message on <a href={site.linkedinUrl}>LinkedIn</a>, or
-                book a call on the <a href={site.websiteUrl}>main site</a>.
+                Send a message on <a href={site.linkedinUrl}>LinkedIn</a>.
               </p>
             ) : (
               <p>{item.answer}</p>

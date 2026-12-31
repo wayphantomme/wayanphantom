@@ -402,6 +402,90 @@ h2 {
   padding: 48px var(--pad);
 }
 
+.linktree {
+  width: min(100% - (var(--pad) * 2), 440px);
+  margin: 0 auto;
+  padding: 48px 0 56px;
+  text-align: center;
+}
+
+.linktree-avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.linktree h1 {
+  max-width: none;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+}
+
+.linktree-bio {
+  margin: 10px 0 28px;
+  color: var(--muted);
+}
+
+.linktree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.linktree-btn {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  text-align: left;
+}
+
+.linktree-btn:hover {
+  transform: translateY(-1px);
+}
+
+.linktree-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.linktree-label {
+  font-weight: 700;
+}
+
+.linktree-count {
+  min-width: 2.4em;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.linktree-count:empty {
+  display: none;
+}
+
 @media (min-width: 720px) {
   :root {
     --pad: 32px;
@@ -432,7 +516,8 @@ h2 {
     transition: none !important;
   }
 
-  .btn:hover {
+  .btn:hover,
+  .linktree-btn:hover {
     transform: none;
   }
 }

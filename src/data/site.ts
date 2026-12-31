@@ -5,19 +5,18 @@ export const site = {
     "AI Automation Specialist in Bali. I build AI workflows with Claude, AI agents, n8n, Make, and Zapier that save founders and small teams hours.",
   url: "https://wayanphantom.pages.dev/",
   jobTitle: "AI Automation Specialist",
-  workUrl: "https://wayanphantom.vercel.app/work",
-  websiteUrl: "https://wayanphantom.vercel.app",
-  speakingUrl: "https://wayanphantom.vercel.app/blog?category=speaking",
   n8nCreatorUrl: "https://n8n.io/creators/wayphantomme/",
   linkedinUrl: "https://www.linkedin.com/in/wayphantomme/",
   githubUrl: "https://github.com/wayphantomme",
   instagramUrl: "https://www.instagram.com/wayphantomme/",
   youtubeUrl: "https://www.youtube.com/@wayphantomme",
   devtoUrl: "https://dev.to/wayphantomme",
+  tiktokUrl: "https://www.tiktok.com/@wayphantomme",
+  threadsUrl: "https://www.threads.net/@wayphantomme",
+  linktreeUrl: "https://wayanphantom.pages.dev/linktree/",
 } as const;
 
 export const sameAs = [
-  site.websiteUrl,
   site.linkedinUrl,
   site.n8nCreatorUrl,
   site.githubUrl,
@@ -45,7 +44,7 @@ export const faqs = [
   {
     question: "How do we start?",
     answer:
-      "Send a message on LinkedIn, or book a call on the main site.",
+      "Send a message on LinkedIn.",
   },
 ] as const;
 
