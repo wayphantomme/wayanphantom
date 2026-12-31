@@ -506,6 +506,11 @@ h2 {
   gap: 12px;
 }
 
+body:has(.linktree) a:focus-visible,
+body:has(.linktree) button:focus-visible {
+  outline-color: #111111;
+}
+
 .linktree-tile {
   display: flex;
   flex-direction: column;
@@ -516,25 +521,22 @@ h2 {
   padding: 16px 10px;
   border-radius: 20px;
   text-decoration: none;
-  color: var(--ink);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(231, 242, 238, 0.88));
-  border: 1px solid rgba(44, 110, 90, 0.12);
-  box-shadow:
-    0 10px 24px -18px rgba(17, 17, 17, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #ffffff;
+  background: linear-gradient(160deg, #2a2a2e 0%, #0c0c0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 28px -18px rgba(12, 12, 14, 0.7);
 }
 
 .linktree-tile:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .linktree-tile-icon {
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   display: grid;
   place-items: center;
 }
@@ -545,6 +547,7 @@ h2 {
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  color: #ffffff;
 }
 
 .linktree-offers {
@@ -582,8 +585,8 @@ h2 {
   justify-self: start;
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: #f2f2f2;
+  color: #111111;
   font-size: 12px;
   font-weight: 700;
 }
