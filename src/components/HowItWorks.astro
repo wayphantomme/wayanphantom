@@ -1,0 +1,44 @@
+---
+const steps = [
+  {
+    icon: "💬",
+    title: "Tell me the repetitive task",
+    text: "Share the work that keeps eating your week.",
+  },
+  {
+    icon: "🗺️",
+    title: "I map the simplest workflow",
+    text: "We pick the shortest path that actually fits your tools.",
+  },
+  {
+    icon: "🧪",
+    title: "I build and test it with real edge cases",
+    text: "The workflow gets checked against messy, real inputs.",
+  },
+  {
+    icon: "🤝",
+    title: "You get it running plus a handover",
+    text: "You receive a working setup and a clear handover.",
+  },
+];
+---
+
+<section class="section section-soft" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="section-lead">Four short steps from a repetitive task to a workflow your team can run.</p>
+    <ol class="steps">
+      {
+        steps.map((step) => (
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">{step.icon}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { faqs, site } from "../data/site";
+---
+
+<section class="section section-soft" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq">
+      {
+        faqs.map((item, index) => (
+          <details open={index === 0}>
+            <summary>{item.question}</summary>
+            {item.question === "How do we start?" ? (
+              <p>
+                Send a message on <a href={site.linkedinUrl}>LinkedIn</a>, or
+                book a call on the <a href={site.websiteUrl}>main site</a>.
+              </p>
+            ) : (
+              <p>{item.answer}</p>
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

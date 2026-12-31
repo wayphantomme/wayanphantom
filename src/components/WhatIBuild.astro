@@ -1,0 +1,45 @@
+---
+const cards = [
+  {
+    title: "AI lead scoring and routing",
+    text: "Score incoming leads and send each one to the right person.",
+  },
+  {
+    title: "Meeting notes to tasks",
+    text: "Turn call notes into tasks your team can pick up.",
+  },
+  {
+    title: "Daily executive briefings",
+    text: "Pull the day’s key updates into one short briefing.",
+  },
+  {
+    title: "WhatsApp sales SLA alerts",
+    text: "Watch sales chats and flag conversations that wait too long.",
+  },
+  {
+    title: "Invoice and receipt checks with human review",
+    text: "Check invoices and receipts, then keep a person in the loop.",
+  },
+  {
+    title: "Content and social media workflows",
+    text: "Move drafts, reviews, and posts through a simple content flow.",
+  },
+];
+---
+
+<section class="section" id="work">
+  <div class="wrap">
+    <h2>What I build</h2>
+    <p class="section-lead">Practical workflows for founders and small teams.</p>
+    <ul class="cards">
+      {
+        cards.map((card) => (
+          <li class="card">
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

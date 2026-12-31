@@ -1,0 +1,20 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
+name = "wayanphantom"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-31"
+
+# D1 is already created. Binding DB is ready for future Pages Functions.
+# The current site is static and does not query this database.
+[[d1_databases]]
+binding = "DB"
+database_name = "wayanphantom-db"
+database_id = "95bb9ac4-6d2d-470a-a48b-7e63dfd92d65"
+migrations_dir = "migrations"
+
+# R2 is not enabled on this account yet, and bucket wayanphantom-assets
+# does not exist. Leave this block commented out so Cloudflare Pages Git
+# builds do not fail. After you enable R2 in the dashboard and create the
+# bucket, uncomment the binding below.
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "wayanphantom-assets"

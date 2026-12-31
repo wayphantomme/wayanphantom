@@ -1,0 +1,22 @@
+---
+import { templates } from "../data/site";
+---
+
+<section class="section section-soft" id="templates">
+  <div class="wrap">
+    <h2>Official n8n templates</h2>
+    <p class="section-lead">Eight public templates you can open and reuse.</p>
+    <ul class="templates">
+      {
+        templates.map((item) => (
+          <li class="template">
+            <a href={item.href}>
+              {item.title}
+              <span aria-hidden="true">Open</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
