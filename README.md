@@ -1,4 +1,4 @@
-Personal site for Wayan Phantom Megaditha, built with Astro as a static site plus two Cloudflare Pages Functions. Deploy on Cloudflare Pages with the Astro framework preset, build command `npm run build`, output directory `dist`, and Node 22.23.4 or newer (Astro 7 requires Node 22+; set `NODE_VERSION` if needed). The home page is `/` and the link-in-bio page is `/linktree`.
+Personal site for Wayan Phantom Megaditha, built with Astro as a static site plus two Cloudflare Pages Functions. Deploy on Cloudflare Pages with the Astro framework preset, build command `npm run build`, output directory `dist`, and Node 22.23.4 or newer (Astro 7 requires Node 22+; set `NODE_VERSION` if needed). The home page is `/` and the link-in-bio page is `/linktree`. Offer cards on `/linktree` come from `src/data/offers.ts` and stay hidden while that list is empty.
 
 ## Database and storage
 

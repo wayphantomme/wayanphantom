@@ -16,17 +16,7 @@ interface EventContext {
   env: Env;
 }
 
-const ALLOWED = new Set([
-  "instagram",
-  "tiktok",
-  "youtube",
-  "threads",
-  "linkedin",
-  "n8n",
-  "github",
-  "devto",
-  "home",
-]);
+const ALLOWED = /^(instagram|tiktok|youtube|threads|home|offer-[0-9]+)$/;
 
 async function readSlug(request: Request): Promise<string | null> {
   const raw = await request.text();
@@ -43,7 +33,7 @@ async function readSlug(request: Request): Promise<string | null> {
 export async function onRequestPost(context: EventContext): Promise<Response> {
   try {
     const slug = (await readSlug(context.request))?.trim().toLowerCase() ?? "";
-    if (!ALLOWED.has(slug) || !context.env.DB) {
+    if (!ALLOWED.test(slug) || !context.env.DB) {
       return new Response(null, { status: 204 });
     }
     await context.env.DB.prepare("INSERT INTO link_clicks (slug) VALUES (?)")
