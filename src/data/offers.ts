@@ -27,6 +27,14 @@ export const offers: Offer[] = [
     sponsored: true,
   },
   {
+    slug: "elevenlabs",
+    title: "ElevenLabs",
+    subtitle: "Bikin suara AI buat konten",
+    url: "https://try.elevenlabs.io/wayphantomme",
+    logo: "/logos/elevenlabs.svg",
+    sponsored: true,
+  },
+  {
     slug: "yapp",
     title: "Sesi Coaching 1on1",
     subtitle: "Sesi strategi berbayar",

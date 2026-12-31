@@ -16,7 +16,7 @@ interface EventContext {
   env: Env;
 }
 
-const ALLOWED = /^(instagram|tiktok|youtube|threads|x|home|hostinger|higgsfield|yapp|n8n)$/;
+const ALLOWED = /^(instagram|tiktok|youtube|threads|x|home|hostinger|higgsfield|elevenlabs|yapp|n8n)$/;
 
 async function readSlug(request: Request): Promise<string | null> {
   const raw = await request.text();
