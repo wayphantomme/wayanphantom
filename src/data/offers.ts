@@ -19,6 +19,14 @@ export const offers: Offer[] = [
     sponsored: true,
   },
   {
+    slug: "higgsfield",
+    title: "Higgsfield AI",
+    subtitle: "Bikin gambar dan video pakai AI",
+    url: "https://higgsfield.ai?fpr=wayphantomme",
+    logo: "/logos/higgsfield.png",
+    sponsored: true,
+  },
+  {
     slug: "yapp",
     title: "Sesi Coaching 1on1",
     subtitle: "Sesi strategi berbayar",
