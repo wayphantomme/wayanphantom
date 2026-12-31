@@ -885,7 +885,8 @@ body:has(.linktree) {
 
 body:has(.linktree) a:focus-visible,
 body:has(.linktree) button:focus-visible {
-  outline-color: #111111;
+  outline: 2px solid #7c5cff;
+  outline-offset: 2px;
 }
 
 .linktree-tile {
@@ -903,10 +904,8 @@ body:has(.linktree) button:focus-visible {
   background: linear-gradient(160deg, #2a2a2e 0%, #0c0c0e 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 12px 28px -18px rgba(12, 12, 14, 0.7);
-}
-
-.linktree-tile:hover {
-  transform: translateY(-2px);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .linktree-tile-icon {
@@ -915,6 +914,7 @@ body:has(.linktree) button:focus-visible {
   color: #ffffff;
   display: grid;
   place-items: center;
+  transition: transform 180ms ease;
 }
 
 .linktree-tile-icon svg {
@@ -951,6 +951,8 @@ body:has(.linktree) button:focus-visible {
   background: linear-gradient(180deg, #ffffff, #f4f4f5);
   box-shadow: 0 10px 24px -18px rgba(17, 17, 17, 0.35);
   text-align: center;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .linktree-offer-hit {
@@ -958,6 +960,7 @@ body:has(.linktree) button:focus-visible {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
+  cursor: pointer;
 }
 
 .linktree-offer-logo {
@@ -969,6 +972,34 @@ body:has(.linktree) button:focus-visible {
   object-fit: cover;
   background: #ffffff;
   box-shadow: 0 4px 12px rgba(17, 17, 17, 0.12);
+  transition: transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .linktree-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 32px -14px rgba(12, 12, 14, 0.82);
+  }
+
+  .linktree-tile:hover .linktree-tile-icon {
+    transform: scale(1.04);
+  }
+
+  .linktree-offer:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 0, 0, 0.16);
+    box-shadow: 0 16px 28px -12px rgba(17, 17, 17, 0.28);
+  }
+
+  .linktree-offer:hover .linktree-offer-logo {
+    transform: scale(1.04);
+  }
+}
+
+.linktree-tile:active,
+.linktree-offer:active {
+  transform: scale(0.98);
 }
 
 .linktree-offer-text {
@@ -1100,7 +1131,7 @@ body.chat-open {
 .chat-launch-face .eye {
   fill: none;
   stroke: #ffffff;
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1468,7 +1499,12 @@ body.chat-open {
   }
 
   .btn:hover,
-  .linktree-tile:hover {
+  .linktree-tile:hover,
+  .linktree-tile:active,
+  .linktree-offer:hover,
+  .linktree-offer:active,
+  .linktree-tile:hover .linktree-tile-icon,
+  .linktree-offer:hover .linktree-offer-logo {
     transform: none;
   }
 
