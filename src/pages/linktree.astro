@@ -36,10 +36,17 @@ const tiles = [
   description="AI Automation Specialist and n8n Verified Creator. Find Wayan Phantom Megaditha on Instagram, TikTok, YouTube, and Threads."
   canonical={site.linktreeUrl}
 >
+  <Fragment slot="head">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=JetBrains+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
   <main class="linktree" id="main">
-    <div class="linktree-avatar" aria-hidden="true">WP</div>
-    <h1>Wayan Phantom Megaditha</h1>
-    <p class="linktree-bio">AI Automation Specialist · n8n Verified Creator</p>
+    <h1 class="linktree-wordmark" aria-label="Wayan Phantom">
+      <span aria-hidden="true">&gt;_</span><span class="linktree-wayan" aria-hidden="true">wayan</span><span class="linktree-phantom" aria-hidden="true">phantom</span><span class="linktree-cursor" aria-hidden="true"></span>
+    </h1>
+    <p class="linktree-role">AI Automation Specialist</p>
 
     <ul class="linktree-tiles">
       {
