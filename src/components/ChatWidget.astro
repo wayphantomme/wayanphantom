@@ -10,7 +10,23 @@ const suggestions = [
 
 <div class="chat-widget" data-chat>
   <button class="chat-launch" type="button" aria-label="Buka chat" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
-    <img class="chat-launch-mascot" src="/mascot.svg?v=5" width="24" height="24" alt="" />
+    <svg class="chat-launch-face" viewBox="0 0 52 52" aria-hidden="true">
+      <g class="eye" data-launch-face="bars">
+        <path d="M16 16 L16 36"/>
+        <path d="M36 16 L36 36"/>
+      </g>
+      <g class="eye" data-launch-face="open" hidden>
+        <path d="M16 17 L24 26 L16 35"/>
+        <path d="M36 17 L28 26 L36 35"/>
+      </g>
+      <g class="eye" data-launch-face="shut" hidden>
+        <path d="M15 26 L23 26"/>
+        <path d="M29 26 L37 26"/>
+      </g>
+    </svg>
+    <span class="chat-launch-x" hidden>
+      <Icon name="x" size={18} />
+    </span>
   </button>
 
   <div class="chat-backdrop" data-chat-backdrop hidden></div>
@@ -114,7 +130,11 @@ const suggestions = [
       if (backdrop) backdrop.hidden = !open;
       root.classList.toggle("is-open", open);
       openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      openBtn.setAttribute("aria-label", "Buka chat");
+      openBtn.setAttribute("aria-label", open ? "Tutup chat" : "Buka chat");
+      var face = openBtn.querySelector(".chat-launch-face");
+      var closeMark = openBtn.querySelector(".chat-launch-x");
+      if (face) face.toggleAttribute("hidden", open);
+      if (closeMark) closeMark.toggleAttribute("hidden", !open);
       document.body.classList.toggle("chat-open", open);
       if (open) {
         lockScroll();
@@ -247,7 +267,31 @@ const suggestions = [
         send(button.getAttribute("data-chat-question"));
       });
     });
+    function setLaunchFace(name) {
+      openBtn.querySelectorAll("[data-launch-face]").forEach(function (node) {
+        node.toggleAttribute("hidden", node.getAttribute("data-launch-face") !== name);
+      });
+    }
+
+    function scheduleLaunchBlink() {
+      var wait = 5000 + Math.random() * 4000;
+      window.setTimeout(function () {
+        if (panel.hidden) {
+          setLaunchFace(Math.random() < 0.5 ? "open" : "shut");
+          var hold = 300 + Math.random() * 500;
+          window.setTimeout(function () {
+            setLaunchFace("bars");
+            scheduleLaunchBlink();
+          }, hold);
+          return;
+        }
+        scheduleLaunchBlink();
+      }, wait);
+    }
+
     syncSend();
+    setLaunchFace("bars");
+    scheduleLaunchBlink();
     updateBubbleTheme();
     window.addEventListener("scroll", updateBubbleTheme, { passive: true });
     window.addEventListener("resize", updateBubbleTheme);

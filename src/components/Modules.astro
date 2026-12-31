@@ -12,7 +12,12 @@ const items = [
     <h2>Yang bakal dipelajari</h2>
     <p class="section-lead">Urutannya dari setup, lalu naskah, edit, dan kerjaan yang bisa diulang.</p>
     <ol class="row-card section-body numbered">
-      {items.map((item) => <li><span>{item}</span></li>)}
+      {items.map((item, index) => (
+        <li>
+          <span class="row-badge">{index + 1}</span>
+          <span>{item}</span>
+        </li>
+      ))}
     </ol>
   </div>
 </section>

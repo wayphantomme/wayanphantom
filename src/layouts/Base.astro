@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import FaviconLinks from "../components/FaviconLinks.astro";
 import { site } from "../data/site";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
   canonical?: string;
   noindex?: boolean;
   image?: string;
+  imageAlt?: string;
   lang?: string;
   skipLabel?: string;
 }
@@ -17,7 +19,8 @@ const {
   description = site.description,
   canonical = site.url,
   noindex = false,
-  image,
+  image = "https://wayanphantom.pages.dev/og/home.png",
+  imageAlt = "Wayan Phantom, bikin konten dan edit video pakai Claude",
   lang = "id",
   skipLabel = "Lewati ke konten",
 } = Astro.props;
@@ -32,19 +35,22 @@ const {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="icon" href="/mascot.svg?v=5" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <FaviconLinks />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content="Wayan Phantom" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={image} />}
-    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {image && <meta name="twitter:image" content={image} />}
+    <meta name="twitter:image" content={image} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -121,8 +121,10 @@ summary:focus-visible {
 .nav {
   display: flex;
   flex: none;
+  align-items: center;
   gap: 12px;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .nav a {
@@ -132,6 +134,15 @@ summary:focus-visible {
 
 .nav a:hover {
   color: var(--ink);
+}
+
+.nav-linktree {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .hero,
@@ -214,8 +225,9 @@ summary:focus-visible {
   border-top: 0;
 }
 
-.row-card:has(.step-num) li {
-  grid-template-columns: auto auto 1fr;
+.row-card:has(.row-badge) li {
+  grid-template-columns: auto 1fr;
+  align-items: start;
 }
 
 .row-card h3 {
@@ -237,26 +249,25 @@ summary:focus-visible {
   margin-top: 2px;
 }
 
-.step-num {
-  width: 22px;
-  font-weight: 800;
+.row-card .row-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f3f3f4;
   color: #7c5cff;
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  line-height: 1;
 }
 
-.row-card.numbered {
-  counter-reset: learn;
+.row-card h3 {
+  line-height: 28px;
 }
 
-.row-card.numbered li {
-  counter-increment: learn;
-  grid-template-columns: auto 1fr;
-}
-
-.row-card.numbered li::before {
-  content: counter(learn);
-  width: 22px;
-  color: #7c5cff;
-  font-weight: 800;
+.row-card.numbered li > span:last-child {
+  line-height: 28px;
 }
 
 .eyebrow,
@@ -534,7 +545,7 @@ h2 {
 
 .price-card {
   width: min(100%, 640px);
-  margin-top: 28px;
+  margin: 28px auto 0;
 }
 
 .price-card .cta-row {
@@ -564,8 +575,8 @@ h2 {
 }
 
 .faq {
-  width: 100%;
-  margin: 28px 0 0;
+  width: min(100%, 640px);
+  margin: 28px auto 0;
   display: grid;
   gap: 12px;
 }
@@ -617,15 +628,13 @@ h2 {
 .site-footer {
   padding: 36px 0 calc(96px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
-}
-
-main#main {
-  padding-bottom: 96px;
+  text-align: center;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px 18px;
   margin: 0 0 16px;
   padding: 0;
@@ -1076,16 +1085,36 @@ body.chat-open {
   box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.16), 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
-.chat-launch img {
+.chat-launch-face {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 52px;
+  height: 52px;
+}
+
+.chat-launch-face[hidden],
+.chat-launch-face [hidden],
+.chat-launch-x[hidden] {
+  display: none;
+}
+
+.chat-launch-face .eye {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-launch.is-on-dark .chat-launch-face .eye {
+  stroke: #111111;
 }
 
 .chat-launch-x {
-  display: none;
+  display: grid;
   place-items: center;
   color: #ffffff;
+  width: 52px;
+  height: 52px;
 }
 
 .chat-launch-x .icon,
@@ -1094,7 +1123,8 @@ body.chat-open {
 }
 
 .chat-widget.is-open .chat-launch {
-  display: none;
+  background: #0c0c0e;
+  box-shadow: 0 0 0 2px #fff, 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .chat-panel {
@@ -1356,6 +1386,23 @@ body.chat-open {
   color: #8a8a8a;
   font-size: 11px;
   text-align: center;
+}
+
+@media (max-width: 719px) {
+  .nav {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .nav-linktree {
+    padding: 3px 8px;
+  }
+}
+
+@media (max-width: 379px) {
+  .nav a[href="#alur"] {
+    display: none;
+  }
 }
 
 @media (min-width: 720px) {

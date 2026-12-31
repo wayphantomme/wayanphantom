@@ -25,4 +25,11 @@ export const offers: Offer[] = [
     url: "https://yapp.ink/wayphantomme",
     logo: "/logos/yapp.png",
   },
+  {
+    slug: "n8n",
+    title: "Template n8n Gratis",
+    subtitle: "8 template resmi siap pakai",
+    url: "https://n8n.io/creators/wayphantomme/",
+    logo: "/logos/n8n.svg",
+  },
 ];

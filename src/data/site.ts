@@ -1,8 +1,8 @@
 export const site = {
   name: "Wayan Phantom Megaditha",
-  title: "Wayan Phantom, konten dan video pakai Claude",
+  title: "Bikin Konten dan Edit Video Pakai Claude, Bareng Wayan Phantom",
   description:
-    "Aku lagi siapin kelas bikin konten dan edit video pakai Claude. Harganya belum ada. Kalau mau dikabari, DM Instagram.",
+    "Kelas bikin konten dan edit video pakai Claude buat kreator dan usaha kecil di Indonesia. Segera hadir, DM Instagram @wayphantomme biar dikabari duluan.",
   url: "https://wayanphantom.pages.dev/",
   jobTitle: "Konten dan AI automation",
   n8nCreatorUrl: "https://n8n.io/creators/wayphantomme/",

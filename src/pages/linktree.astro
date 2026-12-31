@@ -42,15 +42,29 @@ const tiles = [
 <Base
   lang="id"
   skipLabel="Lewati ke konten"
-  title="Wayan Phantom, konten dan AI automation"
-  description="Belajar bikin konten dan edit video pakai Claude, plus AI automation untuk bisnis."
+  title="Wayan Phantom, Konten dan AI Automation"
+  description="Semua link Wayan Phantom di satu tempat. Template n8n gratis, sesi coaching 1on1, dan diskon Hostinger."
   canonical={site.linktreeUrl}
-  image={avatarUrl}
+  image="https://wayanphantom.pages.dev/og/linktree.png"
+  imageAlt="Foto Wayan Phantom dengan tulisan konten dan AI automation"
 >
   <Fragment slot="head">
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=JetBrains+Mono:wght@700&display=swap"
       rel="stylesheet"
+    />
+  </Fragment>
+  <Fragment slot="jsonld">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: site.name,
+        jobTitle: site.jobTitle,
+        url: site.linktreeUrl,
+        sameAs: [site.instagramUrl, site.tiktokUrl, site.youtubeUrl, site.n8nCreatorUrl],
+      })}
     />
   </Fragment>
   <div class="linktree-backdrop" aria-hidden="true">
