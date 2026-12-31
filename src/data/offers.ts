@@ -3,7 +3,7 @@ export type Offer = {
   title: string;
   subtitle: string;
   url: string;
-  badge?: string;
+  logo: string;
   code?: string;
   sponsored?: boolean;
 };
@@ -12,17 +12,17 @@ export const offers: Offer[] = [
   {
     slug: "hostinger",
     title: "Hostinger VPS: up to 20% off",
-    subtitle: "Self-host n8n and AI agents. Use my code at checkout.",
+    subtitle: "Use code WAYPHANTOMME",
     url: "https://www.hostinger.com/id?REFERRALCODE=WAYPHANTOMME",
+    logo: "/logos/hostinger.svg",
     code: "WAYPHANTOMME",
-    badge: "Promo code",
     sponsored: true,
   },
   {
     slug: "yapp",
     title: "Book a strategy session",
-    subtitle: "Paid 1:1 consult on what to automate in your business. Limited slots.",
+    subtitle: "Paid 1:1 consult · limited slots",
     url: "https://yapp.ink/wayphantomme",
-    badge: "Yapp",
+    logo: "/logos/yapp.png",
   },
 ];
