@@ -13,6 +13,7 @@ export const site = {
   devtoUrl: "https://dev.to/wayphantomme",
   tiktokUrl: "https://www.tiktok.com/@wayphantomme",
   threadsUrl: "https://www.threads.net/@wayphantomme",
+  xUrl: "https://x.com/wayphantomme",
   linktreeUrl: "https://wayanphantom.pages.dev/linktree/",
 } as const;
 
