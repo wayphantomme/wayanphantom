@@ -1,0 +1,112 @@
+---
+---
+
+<button class="mascot" type="button" aria-label="Say hi" data-mascot>
+  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <circle cx="50" cy="50" r="34" fill="#0c0c0e"></circle>
+    <g class="mascot-face" data-face="default">
+      <path d="M32 43 L42 50 L32 57"></path>
+      <path d="M68 43 L58 50 L68 57"></path>
+    </g>
+    <g class="mascot-face" data-face="blink" hidden>
+      <path d="M31 50 L43 50"></path>
+      <path d="M57 50 L69 50"></path>
+    </g>
+    <g class="mascot-face" data-face="wink-right" hidden>
+      <path d="M32 43 L42 50 L32 57"></path>
+      <path d="M57 50 L69 50"></path>
+    </g>
+    <g class="mascot-face" data-face="wink-left" hidden>
+      <path d="M31 50 L43 50"></path>
+      <path d="M68 43 L58 50 L68 57"></path>
+    </g>
+    <g class="mascot-face" data-face="bars" hidden>
+      <path d="M37 42 L37 58"></path>
+      <path d="M63 42 L63 58"></path>
+    </g>
+  </svg>
+</button>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-mascot]");
+    if (!root) return;
+
+    var faces = root.querySelectorAll("[data-face]");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cycle = 0;
+    var busy = false;
+
+    function show(name) {
+      faces.forEach(function (face) {
+        face.hidden = face.getAttribute("data-face") !== name;
+      });
+    }
+
+    function later(ms, fn) {
+      window.setTimeout(fn, ms);
+    }
+
+    function scheduleIdle() {
+      if (reduceMotion) return;
+      var wait = 3500 + Math.random() * 1500;
+      later(wait, function () {
+        if (busy) {
+          scheduleIdle();
+          return;
+        }
+        cycle += 1;
+        if (cycle % 3 === 0) {
+          var pick = Math.floor(Math.random() * 3);
+          if (pick === 0) {
+            show("wink-right");
+            later(400, function () {
+              show("default");
+              scheduleIdle();
+            });
+            return;
+          }
+          if (pick === 1) {
+            show("wink-left");
+            later(400, function () {
+              show("default");
+              scheduleIdle();
+            });
+            return;
+          }
+          show("bars");
+          later(900, function () {
+            show("default");
+            scheduleIdle();
+          });
+          return;
+        }
+        show("blink");
+        later(180, function () {
+          show("default");
+          scheduleIdle();
+        });
+      });
+    }
+
+    root.addEventListener("click", function () {
+      busy = true;
+      if (!reduceMotion) {
+        root.classList.remove("is-bounce");
+        void root.offsetWidth;
+        root.classList.add("is-bounce");
+        later(250, function () {
+          root.classList.remove("is-bounce");
+        });
+      }
+      show("blink");
+      later(180, function () {
+        show("default");
+        busy = false;
+      });
+    });
+
+    show("default");
+    scheduleIdle();
+  })();
+</script>

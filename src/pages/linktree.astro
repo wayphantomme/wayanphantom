@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Mascot from "../components/Mascot.astro";
 import { offers } from "../data/offers";
 import { site } from "../data/site";
 
@@ -43,6 +44,7 @@ const tiles = [
     />
   </Fragment>
   <main class="linktree" id="main">
+    <Mascot />
     <h1 class="linktree-wordmark" aria-label="Wayan Phantom">
       <span aria-hidden="true">&gt;_</span><span class="linktree-wayan" aria-hidden="true">wayan</span><span class="linktree-phantom" aria-hidden="true">phantom</span><span class="linktree-cursor" aria-hidden="true"></span>
     </h1>
