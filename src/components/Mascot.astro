@@ -75,16 +75,16 @@ const Tag = nav ? "span" : "button";
         }
 
         function scheduleIdle() {
-          var wait = 2500 + Math.random() * 1000;
+          var wait = 6000 + Math.random() * 4000;
           later(wait, function () {
             if (busy) {
               scheduleIdle();
               return;
             }
-            var name = expressions[step % expressions.length];
-            step += 1;
+            var name = expressions[Math.floor(Math.random() * expressions.length)];
             show(name);
-            later(name === "blink" ? 150 : 1000, function () {
+            var hold = name === "blink" ? 300 : 400 + Math.random() * 600;
+            later(hold, function () {
               show("default");
               scheduleIdle();
             });
