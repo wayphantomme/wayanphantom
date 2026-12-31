@@ -42,11 +42,13 @@ const Tag = nav ? "span" : "button";
 
 <script is:inline>
   (function () {
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function boot() {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    document.querySelectorAll("[data-mascot]").forEach(function (root) {
-      if (root.getAttribute("data-mascot-ready") === "true") return;
-      root.setAttribute("data-mascot-ready", "true");
+      document.querySelectorAll("[data-mascot]").forEach(function (root) {
+        if (root.getAttribute("data-mascot-ready") === "true") return;
+        root.setAttribute("data-mascot-ready", "true");
+        root.classList.add("mascot-live");
 
       var faces = root.querySelectorAll("[data-face]");
       var cycle = 0;
@@ -64,7 +66,6 @@ const Tag = nav ? "span" : "button";
       }
 
       function scheduleIdle() {
-        if (reduceMotion) return;
         var wait = 3500 + Math.random() * 1500;
         later(wait, function () {
           if (busy) {
@@ -124,8 +125,15 @@ const Tag = nav ? "span" : "button";
         });
       }
 
-      show("default");
-      scheduleIdle();
-    });
+        show("default");
+        scheduleIdle();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
   })();
 </script>
