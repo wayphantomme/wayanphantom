@@ -7,6 +7,7 @@ interface Props {
   description?: string;
   canonical?: string;
   noindex?: boolean;
+  image?: string;
 }
 
 const {
@@ -14,6 +15,7 @@ const {
   description = site.description,
   canonical = site.url,
   noindex = false,
+  image,
 } = Astro.props;
 ---
 
@@ -33,9 +35,11 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

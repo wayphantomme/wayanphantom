@@ -402,21 +402,70 @@ h2 {
   padding: 48px var(--pad);
 }
 
+body:has(.linktree) {
+  position: relative;
+}
+
+.linktree-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.linktree-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+}
+
+.linktree-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), #ffffff 88%);
+}
+
 .linktree {
+  position: relative;
+  z-index: 1;
   width: min(100% - (var(--pad) * 2), 440px);
   margin: 0 auto;
   padding: 48px 0 56px;
   text-align: center;
 }
 
-.mascot {
-  display: block;
-  width: 96px;
-  height: 96px;
+.linktree-avatar-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
   margin: 0 auto 16px;
+}
+
+.linktree-photo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.18);
+}
+
+.mascot {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 0;
   padding: 0;
-  border: 0;
-  background: transparent;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #0c0c0e;
   cursor: pointer;
 }
 
@@ -499,11 +548,12 @@ h2 {
 
 .linktree-tiles {
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 360px);
 }
 
 body:has(.linktree) a:focus-visible,
@@ -516,10 +566,13 @@ body:has(.linktree) button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 108px;
-  padding: 16px 10px;
-  border-radius: 20px;
+  gap: 4px;
+  width: 100%;
+  max-width: 84px;
+  height: 64px;
+  margin-inline: auto;
+  padding: 8px 4px;
+  border-radius: 16px;
   text-decoration: none;
   color: #ffffff;
   background: linear-gradient(160deg, #2a2a2e 0%, #0c0c0e 100%);
@@ -532,17 +585,20 @@ body:has(.linktree) button:focus-visible {
 }
 
 .linktree-tile-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
+  width: 18px;
+  height: 18px;
   color: #ffffff;
   display: grid;
   place-items: center;
 }
 
+.linktree-tile-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 .linktree-tile-count {
-  font-size: 1.35rem;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -641,11 +697,6 @@ body:has(.linktree) button:focus-visible {
 
   .linktree-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .mascot {
-    width: 112px;
-    height: 112px;
   }
 }
 
