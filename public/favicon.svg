@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
-  <circle cx="50" cy="50" r="34" fill="#0c0c0e"/>
-  <g fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M32 43 L42 50 L32 57"/>
-    <path d="M68 43 L58 50 L68 57"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 68 68" aria-hidden="true">
+  <style>
+    .body { fill: #0c0c0e; }
+    .eye { fill: none; stroke: #ffffff; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .body { fill: #ffffff; }
+      .eye { stroke: #0c0c0e; }
+    }
+  </style>
+  <circle class="body" cx="50" cy="50" r="34"/>
+  <path class="eye" d="M32 43 L42 50 L32 57"/>
+  <path class="eye" d="M68 43 L58 50 L68 57"/>
 </svg>
