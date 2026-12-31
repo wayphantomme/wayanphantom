@@ -15,6 +15,7 @@ export const site = {
   threadsUrl: "https://www.threads.net/@wayphantomme",
   xUrl: "https://x.com/wayphantomme",
   linktreeUrl: "https://wayanphantom.pages.dev/linktree/",
+  googleKgUrl: "https://www.google.com/search?kgmid=/g/11_2qm6b91",
 } as const;
 
 export const sameAs = [
@@ -24,6 +25,7 @@ export const sameAs = [
   site.instagramUrl,
   site.youtubeUrl,
   site.devtoUrl,
+  site.googleKgUrl,
 ];
 
 export const faqs = [
