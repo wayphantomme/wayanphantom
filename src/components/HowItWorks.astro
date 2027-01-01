@@ -1,19 +1,27 @@
 ---
 const steps = [
   {
-    title: "Tulis idenya dulu",
-    text: "Mau bahas apa, buat siapa, mau diunggah di mana.",
+    title: "Siapin ide dan hook",
+    text: "Mau ngomongin apa, buat siapa, terus kalimat pembuka yang jujur.",
   },
   {
-    title: "Susun bareng Claude",
-    text: "Ide kasar jadi naskah yang lebih gampang diikutin.",
+    title: "Tulis poin bicara atau naskah",
+    text: "Biar pas rekam kamu nggak muter muter.",
   },
   {
-    title: "Rapikan editnya",
-    text: "Kasih arahan potongan sama caption. Kamu yang ngecek.",
+    title: "Rekam sendiri pakai HP",
+    text: "Ngomong ke kamera. Muka dan suara tetap asli.",
   },
   {
-    title: "Baru diputusin mau diunggah",
+    title: "Pilih take, potong jeda",
+    text: "Ambil take terbaik. Buang jeda dan salah ucap.",
+  },
+  {
+    title: "Rapikan subtitle, caption, judul",
+    text: "Claude bantu tulis. Kamu yang ngecek sebelum dipakai.",
+  },
+  {
+    title: "Cek dulu sebelum upload",
     text: "Kalau masih janggal, dibetulin dulu.",
   },
 ];
@@ -22,7 +30,7 @@ const steps = [
 <section class="section section-soft" id="alur">
   <div class="wrap">
     <h2>Caranya</h2>
-    <p class="section-lead">Dari ide kasar sampai konten yang siap dicek.</p>
+    <p class="section-lead">Dari ide sampai video talking head yang siap dicek.</p>
     <ol class="row-card section-body">
       {
         steps.map((step, index) => (

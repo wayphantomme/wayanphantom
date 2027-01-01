@@ -2,19 +2,20 @@
 import { site } from "../data/site";
 
 const jobs = [
-  { label: "Ide kontennya", state: "selesai" },
-  { label: "Naskah kasar", state: "selesai" },
-  { label: "Potongan dan caption", state: "lagi dikerjain" },
-  { label: "Cek sebelum diunggah", state: "antre" },
+  { label: "Rekam pakai HP", state: "selesai" },
+  { label: "Naskah dan hook", state: "selesai" },
+  { label: "Pilih take terbaik", state: "lagi dikerjain" },
+  { label: "Subtitle dan caption", state: "antre" },
 ];
 ---
 
 <section class="hero" id="hero">
   <div class="wrap hero-stack">
-    <h1>Bikin konten sama edit video, <mark>Claude</mark> yang bantu.</h1>
+    <h1>Video talking head tetap kamu, <mark>Claude</mark> bantu editnya.</h1>
     <p class="lead">
-      Aku lagi siapin kelasnya. Kamu bawa ide, Claude bantu naskah, potongan, sama caption.
-      Yang dicek terakhir tetap kamu.
+      Kamu ngomong ke kamera, rekam pakai HP, muka dan suara asli.
+      Claude bantu ide, naskah, pilih take, potongan, subtitle, sama caption.
+      Ini bukan video buatan AI.
     </p>
     <div class="cta-row">
       <a class="btn btn-primary" href={site.instagramUrl} target="_blank" rel="noopener">DM Instagram</a>
@@ -24,7 +25,7 @@ const jobs = [
     <div class="progress-card" data-progress data-theme="dark">
       <div class="progress-bar">
         <span class="progress-dot" aria-hidden="true"></span>
-        <b>Claude lagi ngerjain</b>
+        <b>Claude lagi bantu edit</b>
       </div>
       <ol class="progress-list">
         {
