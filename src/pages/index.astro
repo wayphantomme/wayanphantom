@@ -10,7 +10,7 @@ import Pricing from "../components/Pricing.astro";
 import Faq from "../components/Faq.astro";
 import Footer from "../components/Footer.astro";
 import ChatWidget from "../components/ChatWidget.astro";
-import { homeCredentials } from "../data/credentials";
+import { homeBadges, homeCertificates } from "../data/credentials";
 import { faqs, sameAs, site } from "../data/site";
 
 const personLd = {
@@ -20,7 +20,7 @@ const personLd = {
   jobTitle: site.jobTitle,
   url: site.url,
   sameAs,
-  hasCredential: homeCredentials.map((item) => ({
+  hasCredential: [...homeCertificates, ...homeBadges].map((item) => ({
     "@type": "EducationalOccupationalCredential",
     name: item.name,
     url: item.href,

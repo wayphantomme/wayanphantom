@@ -642,6 +642,47 @@ h2 {
   filter: none;
 }
 
+.badge-row {
+  list-style: none;
+  width: min(100%, 640px);
+  margin: 20px auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.badge-row a {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.badge-row img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 180ms ease;
+}
+
+@media (hover: hover) {
+  .badge-row a:hover img,
+  .badge-row a:focus-visible img {
+    filter: none;
+  }
+}
+
+.badge-row a:focus-visible img {
+  filter: none;
+}
+
 @media (max-width: 720px) {
   .credential-row {
     display: flex;
@@ -654,6 +695,20 @@ h2 {
 
   .credential-row li {
     flex: 0 0 148px;
+    scroll-snap-align: start;
+  }
+
+  .badge-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  .badge-row li {
+    flex: 0 0 auto;
     scroll-snap-align: start;
   }
 }
