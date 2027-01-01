@@ -395,41 +395,38 @@ body.nav-open {
 @media (max-width: 767px) {
   .hero-heading {
     width: 100%;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    align-items: start;
-    column-gap: 6px;
   }
 
   .hero-heading h1 {
-    grid-column: 2;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    padding-inline: 38px;
   }
 
   .hero-bot {
-    position: static;
+    position: absolute;
     width: 44px;
     height: 44px;
   }
 
   .hero-bot-left {
-    margin-top: 34px;
+    left: 0;
+    top: 52px;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .hero-bot-right {
+    right: 0;
+    top: -6px;
+    z-index: 2;
+    opacity: 1;
   }
 
   .hero-bot-tip {
     display: none;
-  }
-}
-
-@media (max-width: 359px) {
-  .hero-bot {
-    display: none;
-  }
-
-  .hero-heading {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-heading h1 {
-    grid-column: 1;
   }
 }
 
