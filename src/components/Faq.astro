@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { faqs, site } from "../data/site";
 ---
 
@@ -9,8 +10,18 @@ import { faqs, site } from "../data/site";
       {
         faqs.map((item, index) => (
           <details open={index === 0}>
-            <summary>{item.question}</summary>
-            {item.question === "Kapan paketnya dibuka" ? (
+            <summary>
+              <span>{item.question}</span>
+              <span class="faq-toggle" aria-hidden="true">
+                <span class="faq-toggle-plus">
+                  <Icon name="plus" size={16} />
+                </span>
+                <span class="faq-toggle-minus">
+                  <Icon name="minus" size={16} />
+                </span>
+              </span>
+            </summary>
+            {item.question === "Kapan paketnya dibuka?" ? (
               <p>
                 Masih segera hadir. Harganya belum ada. Kalau mau dikabari, DM Instagram{" "}
                 <a href={site.instagramUrl} target="_blank" rel="noopener">@wayphantomme</a>.

@@ -30,37 +30,37 @@ export const sameAs = [
 
 export const faqs = [
   {
-    question: "Perlu laptop",
+    question: "Perlu laptop?",
     answer:
       "Iya. Kerjaannya di laptop. HP cukup buat baca info atau DM, tapi nulis dan edit lebih enak di layar besar.",
   },
   {
-    question: "Langganan Claude sudah masuk paket",
+    question: "Langganan Claude sudah masuk paket?",
     answer:
       "Belum. Claude dibayar sendiri ke Anthropic, terpisah dari kelas yang nanti dibuka.",
   },
   {
-    question: "Harus jago edit dulu",
+    question: "Harus jago edit dulu?",
     answer:
       "Nggak harus. Yang dilatih itu cara ngasih arahan, terus ngecek hasilnya sebelum dipakai.",
   },
   {
-    question: "Bisa dikerjain dari HP",
+    question: "Bisa dikerjain dari HP?",
     answer:
       "Buat baca, bisa. Buat ngerjain konten dan edit video, pakai laptop.",
   },
   {
-    question: "Pasti dapat uang dari kontennya",
+    question: "Pasti dapat uang dari kontennya?",
     answer:
       "Nggak ada yang bisa janjiin itu. Hasilnya ngikut kontenmu, penonton, sama aturan tiap platform.",
   },
   {
-    question: "Ini kelas resmi dari Anthropic",
+    question: "Ini kelas resmi dari Anthropic?",
     answer:
       "Bukan kelas resmi. Aku nggak kerja sama Anthropic. Claude cuma tools yang dipakai.",
   },
   {
-    question: "Kapan paketnya dibuka",
+    question: "Kapan paketnya dibuka?",
     answer:
       "Masih segera hadir. Harganya belum ada. Kalau mau dikabari, DM Instagram @wayphantomme.",
   },
