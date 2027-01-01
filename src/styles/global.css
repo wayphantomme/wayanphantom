@@ -393,36 +393,39 @@ body.nav-open {
 }
 
 @media (max-width: 767px) {
+  .hero {
+    overflow-x: clip;
+  }
+
   .hero-heading {
     width: 100%;
   }
 
-  .hero-heading h1 {
+  .hero .hero-heading h1 {
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: none;
-    padding-inline: 38px;
+    padding-inline: 0;
+    font-size: clamp(2rem, 8.9vw, 2.7rem);
   }
 
   .hero-bot {
     position: absolute;
+    z-index: 0;
     width: 44px;
     height: 44px;
+    opacity: 0.48;
   }
 
   .hero-bot-left {
-    left: 0;
-    top: 52px;
-    z-index: 0;
-    opacity: 0.5;
+    left: -35px;
+    top: 58px;
   }
 
   .hero-bot-right {
-    right: 0;
-    top: -6px;
-    z-index: 2;
-    opacity: 1;
+    right: -35px;
+    top: -8px;
   }
 
   .hero-bot-tip {
