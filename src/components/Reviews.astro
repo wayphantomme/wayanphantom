@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import { googleReviews } from "../data/reviews";
+import { site } from "../data/site";
+
+const stars = [1, 2, 3, 4, 5];
+---
+
+<section class="section" id="ulasan">
+  <div class="wrap">
+    <h2>Ulasan di Google</h2>
+    <p class="review-summary">
+      <span class="review-score">{googleReviews.rating}</span>
+      <span class="review-stars" aria-label="5 bintang">
+        {stars.map(() => <Icon name="star" size={16} />)}
+      </span>
+      <span>{googleReviews.summary}</span>
+    </p>
+    <div class="review-list">
+      {
+        googleReviews.items.map((item) => (
+          <article class="review-card">
+            <div class="review-card-top">
+              <strong>{item.name}</strong>
+              <span class="review-stars" aria-label={`${item.stars} bintang`}>
+                {stars.map(() => (
+                  <Icon name="star" size={14} />
+                ))}
+              </span>
+            </div>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="cta-row review-cta">
+      <a class="btn btn-secondary" href={site.googleMapsUrl} target="_blank" rel="noopener">
+        Lihat ulasan di Google
+      </a>
+    </div>
+  </div>
+</section>
