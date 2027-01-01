@@ -684,6 +684,7 @@ h2 {
 .compare-card,
 .module-card,
 .price-card,
+.review-card,
 .faq details {
   background: #fff;
   border: 1px solid var(--line);
@@ -950,6 +951,82 @@ h2 {
   .credential-row a:hover,
   .credential-row a:focus-visible {
     transform: translateY(-2px);
+  }
+}
+
+.review-summary {
+  margin: 16px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.review-score {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #e37400;
+}
+
+.review-stars .icon {
+  color: #e37400;
+}
+
+.review-stars .icon svg {
+  fill: currentColor;
+}
+
+.review-list {
+  width: min(100%, 640px);
+  margin: 28px auto 0;
+  display: grid;
+  gap: 14px;
+}
+
+.review-card {
+  padding: 20px;
+  text-align: left;
+  transition: transform 180ms ease;
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.review-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.review-cta {
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .review-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 767px) {
+  .review-card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 
@@ -2014,7 +2091,8 @@ body.chat-open {
   .credential-row a:hover,
   .credential-row a:focus-visible,
   .badge-row a:hover,
-  .badge-row a:focus-visible {
+  .badge-row a:focus-visible,
+  .review-card:hover {
     transform: none;
   }
 
