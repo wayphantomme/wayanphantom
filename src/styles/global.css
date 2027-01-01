@@ -770,18 +770,17 @@ h2 {
 .badge-row a {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  overflow: hidden;
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  overflow: visible;
 }
 
 .badge-row img {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
+  background: transparent;
   filter: grayscale(1);
   transition: filter 180ms ease;
 }
