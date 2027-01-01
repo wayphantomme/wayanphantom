@@ -1,12 +1,23 @@
 ---
 import Icon from "./Icon.astro";
+import { offers } from "../data/offers";
 
 const suggestions = [
   "Paketnya kapan dibuka",
   "Perlu laptop",
   "Claude bayar sendiri",
 ];
+
+const chatLinks = [
+  ...offers.map((offer) => ({ url: offer.url, sponsored: Boolean(offer.sponsored) })),
+  { url: "https://wayanphantom.pages.dev/linktree", sponsored: false },
+  { url: "https://wayanphantom.pages.dev/linktree/", sponsored: false },
+  { url: "https://instagram.com/wayphantomme", sponsored: false },
+  { url: "https://www.instagram.com/wayphantomme", sponsored: false },
+];
 ---
+
+<script type="application/json" data-chat-links set:html={JSON.stringify(chatLinks)} />
 
 <div class="chat-widget" data-chat>
   <button class="chat-launch" type="button" aria-label="Buka chat" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
@@ -178,6 +189,68 @@ const suggestions = [
       }
     }
 
+    var chatLinks = [];
+    try {
+      var linkNode = document.querySelector("[data-chat-links]");
+      chatLinks = linkNode ? JSON.parse(linkNode.textContent || "[]") : [];
+    } catch (error) {
+      chatLinks = [];
+    }
+
+    function linkMeta(raw) {
+      var href = raw;
+      if (!/^https?:\/\//i.test(href)) href = "https://" + href;
+      var parsed;
+      try {
+        parsed = new URL(href);
+      } catch (error) {
+        return null;
+      }
+      var host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+      var path = parsed.pathname.replace(/\/+$/, "") || "/";
+      for (var i = 0; i < chatLinks.length; i++) {
+        var allowed = new URL(chatLinks[i].url);
+        var allowedHost = allowed.hostname.replace(/^www\./, "").toLowerCase();
+        var allowedPath = allowed.pathname.replace(/\/+$/, "") || "/";
+        if (host === allowedHost && (path === allowedPath || allowedHost === "wayanphantom.pages.dev" || allowedHost === "higgsfield.ai")) {
+          return { href: parsed.href, sponsored: Boolean(chatLinks[i].sponsored) };
+        }
+      }
+      if (host === "wayanphantom.pages.dev") return { href: parsed.href, sponsored: false };
+      if (host === "higgsfield.ai") return { href: parsed.href, sponsored: true };
+      return null;
+    }
+
+    function fillBubble(node, text, who) {
+      if (who !== "bot") {
+        node.textContent = text;
+        return;
+      }
+      var pattern = /https?:\/\/[^\s]+/gi;
+      var last = 0;
+      var match;
+      while ((match = pattern.exec(text))) {
+        if (match.index > last) node.appendChild(document.createTextNode(text.slice(last, match.index)));
+        var raw = match[0];
+        var trimmed = raw.replace(/[),.;!?]+$/g, "");
+        var trail = raw.slice(trimmed.length);
+        var meta = linkMeta(trimmed);
+        if (meta) {
+          var link = document.createElement("a");
+          link.href = meta.href;
+          link.target = "_blank";
+          link.rel = meta.sponsored ? "noopener sponsored" : "noopener";
+          link.textContent = trimmed;
+          node.appendChild(link);
+        } else {
+          node.appendChild(document.createTextNode(trimmed));
+        }
+        if (trail) node.appendChild(document.createTextNode(trail));
+        last = match.index + raw.length;
+      }
+      if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+    }
+
     function addBubble(text, who) {
       var row = document.createElement("div");
       row.className = "chat-row chat-row-" + who;
@@ -191,7 +264,7 @@ const suggestions = [
       }
       var node = document.createElement("p");
       node.className = "chat-bubble chat-bubble-" + who;
-      node.textContent = text;
+      fillBubble(node, text, who);
       row.appendChild(node);
       log.appendChild(row);
       log.scrollTop = log.scrollHeight;

@@ -1658,6 +1658,12 @@ body.chat-open {
   color: #111111;
 }
 
+.chat-bubble-bot a {
+  color: #4c32c9;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
 .chat-bubble-user {
   background: #111111;
   color: #ffffff;
