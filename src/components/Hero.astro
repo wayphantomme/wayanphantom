@@ -11,7 +11,41 @@ const jobs = [
 
 <section class="hero" id="hero">
   <div class="wrap hero-stack">
-    <h1>Video talking head tetap kamu, <mark>Claude</mark> bantu editnya.</h1>
+    <div class="hero-heading">
+      <span class="hero-bot hero-bot-left" aria-hidden="true" data-hero-bot data-face-default="bars">
+        <span class="hero-bot-tip">Rekam dulu</span>
+        <span class="hero-bot-body">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="34" fill="#F6C7B3"></circle>
+            <g class="hero-bot-face is-active" data-hero-face="bars">
+              <path d="M37 42 L37 58"></path>
+              <path d="M63 42 L63 58"></path>
+            </g>
+            <g class="hero-bot-face" data-hero-face="shut" hidden>
+              <path d="M31 50 L43 50"></path>
+              <path d="M57 50 L69 50"></path>
+            </g>
+          </svg>
+        </span>
+      </span>
+      <h1>Video talking head tetap kamu, <mark>Claude</mark> bantu editnya.</h1>
+      <span class="hero-bot hero-bot-right" aria-hidden="true" data-hero-bot data-face-default="open">
+        <span class="hero-bot-tip">Claude bantu edit</span>
+        <span class="hero-bot-body">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="34" fill="#D8CCFF"></circle>
+            <g class="hero-bot-face is-active" data-hero-face="open">
+              <path d="M32 43 L42 50 L32 57"></path>
+              <path d="M68 43 L58 50 L68 57"></path>
+            </g>
+            <g class="hero-bot-face" data-hero-face="shut" hidden>
+              <path d="M31 50 L43 50"></path>
+              <path d="M57 50 L69 50"></path>
+            </g>
+          </svg>
+        </span>
+      </span>
+    </div>
     <p class="lead">
       Kamu ngomong ke kamera, rekam pakai HP, muka dan suara asli.
       Claude bantu ide, naskah, pilih take, potongan, subtitle, sama caption.
@@ -90,5 +124,34 @@ const jobs = [
       }
       paint(step);
     }, 1600);
+  })();
+</script>
+
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-hero-bot]").forEach(function (bot) {
+      var faces = bot.querySelectorAll("[data-hero-face]");
+      var fallback = bot.getAttribute("data-face-default") || "bars";
+      function show(name) {
+        faces.forEach(function (face) {
+          var active = face.getAttribute("data-hero-face") === name;
+          face.classList.toggle("is-active", active);
+          face.toggleAttribute("hidden", !active);
+        });
+      }
+      bot.addEventListener("click", function () {
+        show("shut");
+        if (!reduce) {
+          bot.classList.remove("is-bounce");
+          void bot.offsetWidth;
+          bot.classList.add("is-bounce");
+        }
+        window.setTimeout(function () {
+          show(fallback);
+          bot.classList.remove("is-bounce");
+        }, 150);
+      });
+    });
   })();
 </script>
