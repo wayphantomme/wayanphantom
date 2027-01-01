@@ -1,6 +1,6 @@
 export const site = {
   name: "Wayan Phantom Megaditha",
-  title: "Video Talking Head Tetap Kamu, Claude Bantu Editnya",
+  title: "Rekam Pakai Muka Sendiri, Biar Claude yang Bantu Edit",
   description:
     "Kelas video talking head. Kamu ngomong ke kamera, rekam pakai HP, muka dan suara asli. Claude bantu ide, naskah, potongan, subtitle, dan caption. Bukan video buatan AI. Segera hadir.",
   url: "https://wayanphantom.pages.dev/",
