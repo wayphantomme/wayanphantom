@@ -91,6 +91,24 @@ export const homeBadges: HomeCredential[] = [
     image: badgeImage("v1798763430/wayanphantom/badges/claude-ai-fluency-for-builders-emblem.png"),
   },
   {
+    name: "AI Foundations",
+    issuer: "OpenAI Academy",
+    href: "https://oaiacademy.credential.net/e053bf1e-a7fc-4b74-9226-fa47449ad886",
+    image: badgeImage("v1798763195/wayanphantom/badges/openai-ai-foundations.png"),
+  },
+  {
+    name: "Applied AI Foundations",
+    issuer: "OpenAI Academy",
+    href: "https://oaiacademy.credential.net/5fd0b60c-19f8-432e-85ec-af06b189f104",
+    image: badgeImage("v1798763196/wayanphantom/badges/openai-applied-ai-foundations.png"),
+  },
+  {
+    name: "Agents and Workflows",
+    issuer: "OpenAI Academy",
+    href: "https://oaiacademy.credential.net/2765d084-6596-40bb-8a66-1a9485ccffde",
+    image: badgeImage("v1798763196/wayanphantom/badges/openai-agents-and-workflows.png"),
+  },
+  {
     name: "QS101 n8n Quickstart",
     issuer: "n8n Academy",
     href: "https://badges.n8n.io/c0725488-8b91-4fea-8866-b758da575351",
@@ -119,23 +137,5 @@ export const homeBadges: HomeCredential[] = [
     issuer: "Make Academy",
     href: "https://www.credly.com/badges/99780a15-09db-4891-a121-ee9ff9c06a92",
     image: badgeImage("v1798763195/wayanphantom/badges/make-ai-agent-builder.png"),
-  },
-  {
-    name: "AI Foundations",
-    issuer: "OpenAI Academy",
-    href: "https://oaiacademy.credential.net/e053bf1e-a7fc-4b74-9226-fa47449ad886",
-    image: badgeImage("v1798763195/wayanphantom/badges/openai-ai-foundations.png"),
-  },
-  {
-    name: "Applied AI Foundations",
-    issuer: "OpenAI Academy",
-    href: "https://oaiacademy.credential.net/5fd0b60c-19f8-432e-85ec-af06b189f104",
-    image: badgeImage("v1798763196/wayanphantom/badges/openai-applied-ai-foundations.png"),
-  },
-  {
-    name: "Agents and Workflows",
-    issuer: "OpenAI Academy",
-    href: "https://oaiacademy.credential.net/2765d084-6596-40bb-8a66-1a9485ccffde",
-    image: badgeImage("v1798763196/wayanphantom/badges/openai-agents-and-workflows.png"),
   },
 ];

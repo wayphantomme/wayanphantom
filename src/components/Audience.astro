@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 const fit = [
   "Kamu kreator atau pemilik usaha kecil",
   "Mau rutin bikin video talking head yang jujur",
@@ -10,22 +12,38 @@ const notFit = [
   "Nyari cuan cepat",
   "Mau video full AI atau faceless",
   "Mau hasil instan tanpa latihan",
+  "Cuma mau template tanpa mikir",
 ];
 ---
 
 <section class="section" id="cocok">
   <div class="wrap">
+    <h2>Kelas ini buat siapa</h2>
     <div class="audience">
       <article class="compare-card compare-card-best">
-        <h2>Cocok buat kamu kalau</h2>
+        <h3>Cocok buat kamu kalau</h3>
         <ul>
-          {fit.map((item) => <li>{item}</li>)}
+          {
+            fit.map((item) => (
+              <li>
+                <Icon name="check" size={18} />
+                <span>{item}</span>
+              </li>
+            ))
+          }
         </ul>
       </article>
       <article class="compare-card">
-        <h2>Bukan buat kamu kalau</h2>
+        <h3>Bukan buat kamu kalau</h3>
         <ul>
-          {notFit.map((item) => <li>{item}</li>)}
+          {
+            notFit.map((item) => (
+              <li>
+                <Icon name="x" size={18} />
+                <span>{item}</span>
+              </li>
+            ))
+          }
         </ul>
       </article>
     </div>
