@@ -275,7 +275,7 @@ body.nav-open {
 }
 
 .hero h1 {
-  max-width: 14ch;
+  max-width: 16ch;
 }
 
 .hero h1 mark {
@@ -295,6 +295,27 @@ body.nav-open {
   width: min(100%, 640px);
   margin-top: 28px;
   text-align: left;
+}
+
+.audience {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.audience h2 {
+  text-align: left;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.audience ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
 }
 
 .h2-accent {
@@ -1750,7 +1771,8 @@ body.chat-open {
   }
 
   .cards,
-  .modules {
+  .modules,
+  .audience {
     grid-template-columns: repeat(2, 1fr);
   }
 

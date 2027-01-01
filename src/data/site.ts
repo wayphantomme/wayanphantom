@@ -1,10 +1,10 @@
 export const site = {
   name: "Wayan Phantom Megaditha",
-  title: "Bikin Konten dan Edit Video Pakai Claude, Bareng Wayan Phantom",
+  title: "Video Talking Head Tetap Kamu, Claude Bantu Editnya",
   description:
-    "Kelas bikin konten dan edit video pakai Claude buat kreator dan usaha kecil di Indonesia. Segera hadir, DM Instagram @wayphantomme biar dikabari duluan.",
+    "Kelas video talking head. Kamu ngomong ke kamera, rekam pakai HP, muka dan suara asli. Claude bantu ide, naskah, potongan, subtitle, dan caption. Bukan video buatan AI. Segera hadir.",
   url: "https://wayanphantom.pages.dev/",
-  jobTitle: "Konten dan AI automation",
+  jobTitle: "Video talking head dan edit pakai Claude",
   n8nCreatorUrl: "https://n8n.io/creators/wayphantomme/",
   linkedinUrl: "https://www.linkedin.com/in/wayphantomme/",
   githubUrl: "https://github.com/wayphantomme",
@@ -30,9 +30,19 @@ export const sameAs = [
 
 export const faqs = [
   {
+    question: "Ini bikin video pakai AI?",
+    answer:
+      "Tidak. Yang direkam tetap kamu. Muka dan suara asli, ngomong ke kamera. Claude cuma bantu bagian editnya. Bukan avatar AI, bukan video buatan AI, dan bukan motion graphic.",
+  },
+  {
+    question: "Harus tampil muka?",
+    answer:
+      "Iya. Video talking head itu kamu ngomong ke kamera. Biasanya pakai muka dan suara asli. Kalau maunya video tanpa muka atau full AI, kelas ini bukan itu.",
+  },
+  {
     question: "Perlu laptop?",
     answer:
-      "Iya. Kerjaannya di laptop. HP cukup buat baca info atau DM, tapi nulis dan edit lebih enak di layar besar.",
+      "Buat rekam, HP cukup. Buat nulis arahan ke Claude dan ngecek hasil edit, lebih enak di laptop.",
   },
   {
     question: "Langganan Claude sudah masuk paket?",
@@ -42,17 +52,17 @@ export const faqs = [
   {
     question: "Harus jago edit dulu?",
     answer:
-      "Nggak harus. Yang dilatih itu cara ngasih arahan, terus ngecek hasilnya sebelum dipakai.",
+      "Nggak harus. Yang dilatih itu cara rekam, milih take, motong jeda, terus ngecek subtitle dan caption sebelum diunggah.",
   },
   {
     question: "Bisa dikerjain dari HP?",
     answer:
-      "Buat baca, bisa. Buat ngerjain konten dan edit video, pakai laptop.",
+      "Rekamnya pakai HP. Edit dan cek hasilnya lebih enak di laptop.",
   },
   {
     question: "Pasti dapat uang dari kontennya?",
     answer:
-      "Nggak ada yang bisa janjiin itu. Hasilnya ngikut kontenmu, penonton, sama aturan tiap platform.",
+      "Nggak. Aku nggak janjiin uang, penonton, atau hasil cepat. Kelas ini buat belajar prosesnya, bukan janji cuan.",
   },
   {
     question: "Ini kelas resmi dari Anthropic?",

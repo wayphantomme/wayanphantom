@@ -1,0 +1,33 @@
+---
+const fit = [
+  "Kamu kreator atau pemilik usaha kecil",
+  "Mau rutin bikin video talking head yang jujur",
+  "Siap rekam sendiri pakai HP",
+  "Mau belajar prosesnya pelan pelan",
+];
+
+const notFit = [
+  "Nyari cuan cepat",
+  "Mau video full AI atau faceless",
+  "Mau hasil instan tanpa latihan",
+];
+---
+
+<section class="section" id="cocok">
+  <div class="wrap">
+    <div class="audience">
+      <article class="compare-card compare-card-best">
+        <h2>Cocok buat kamu kalau</h2>
+        <ul>
+          {fit.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+      <article class="compare-card">
+        <h2>Bukan buat kamu kalau</h2>
+        <ul>
+          {notFit.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
