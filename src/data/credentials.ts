@@ -2,7 +2,7 @@ const cld = (path: string, transform: string) =>
   `https://res.cloudinary.com/dwsapeq3m/image/upload/${transform}/${path}`;
 
 const image = (path: string) => cld(path, "f_auto,q_auto,w_320");
-const badgeImage = (path: string) => cld(path, "f_auto,q_auto,w_160");
+const badgeImage = (path: string) => cld(path, "f_png,q_auto,w_160");
 const pdfPreview = (path: string) => cld(path, "f_auto,q_auto,w_320,pg_1");
 
 export type HomeCredential = {
@@ -13,12 +13,6 @@ export type HomeCredential = {
 };
 
 export const homeCertificates: HomeCredential[] = [
-  {
-    name: "Claude Code in action",
-    issuer: "Claude Academy",
-    href: "https://academy.claude.com/verify/3f1cc8980170a18bdccd31b27112a8fe",
-    image: pdfPreview("v1796459088/certificates/claude-claude-code-in-action-certificate.pdf"),
-  },
   {
     name: "Claude Code 101",
     issuer: "Claude Academy",
@@ -64,37 +58,37 @@ export const homeBadges: HomeCredential[] = [
     name: "Introduction to evals",
     issuer: "Claude Academy",
     href: "https://academy.claude.com/verify/98cc62f23185c341ac8919e603349c81",
-    image: badgeImage("v1798763190/wayanphantom/badges/claude-introduction-to-evals.png"),
+    image: badgeImage("v1798763428/wayanphantom/badges/claude-introduction-to-evals-emblem.png"),
   },
   {
     name: "Tool use with the Messages API",
     issuer: "Claude Academy",
     href: "https://academy.claude.com/verify/d7894696cae324334e7fc19819de53e2",
-    image: badgeImage("v1798763190/wayanphantom/badges/claude-tool-use-with-the-messages-api.png"),
+    image: badgeImage("v1798763429/wayanphantom/badges/claude-tool-use-with-the-messages-api-emblem.png"),
   },
   {
     name: "Claude Code in action",
     issuer: "Claude Academy",
     href: "https://academy.claude.com/verify/3f1cc8980170a18bdccd31b27112a8fe",
-    image: badgeImage("v1798763191/wayanphantom/badges/claude-claude-code-in-action.png"),
+    image: badgeImage("v1798763429/wayanphantom/badges/claude-claude-code-in-action-emblem.png"),
   },
   {
     name: "AI capabilities and limitations",
     issuer: "Claude Academy",
     href: "https://academy.claude.com/verify/49b014ab696cd0e403fb0e38c4975c0e",
-    image: badgeImage("v1798763191/wayanphantom/badges/claude-ai-capabilities-and-limitations.png"),
+    image: badgeImage("v1798763430/wayanphantom/badges/claude-ai-capabilities-and-limitations-emblem.png"),
   },
   {
     name: "Building effective human-agent teams",
     issuer: "Claude Academy",
     href: "https://academy.claude.com/verify/a4752381793500912916416f9f4979e7",
-    image: badgeImage("v1798763192/wayanphantom/badges/claude-building-effective-human-agent-teams.png"),
+    image: badgeImage("v1798763430/wayanphantom/badges/claude-building-effective-human-agent-teams-emblem.png"),
   },
   {
     name: "AI Fluency for builders",
     issuer: "Claude Academy",
     href: "https://academy.claude.com/verify/02cba1ab5457adcc9ad87816a5058171",
-    image: badgeImage("v1798763192/wayanphantom/badges/claude-ai-fluency-for-builders.png"),
+    image: badgeImage("v1798763430/wayanphantom/badges/claude-ai-fluency-for-builders-emblem.png"),
   },
   {
     name: "QS101 n8n Quickstart",
