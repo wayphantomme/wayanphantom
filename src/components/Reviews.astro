@@ -10,13 +10,13 @@ const stars = [1, 2, 3, 4, 5];
   <div class="wrap">
     <h2>Ulasan di Google</h2>
     <p class="review-summary">
-      <span class="review-score">{googleReviews.rating}</span>
+      <span class="review-score" data-review-score>{googleReviews.rating}</span>
       <span class="review-stars" aria-label="5 bintang">
         {stars.map(() => <Icon name="star" size={16} />)}
       </span>
-      <span>{googleReviews.summary}</span>
+      <span data-review-count>{googleReviews.summary}</span>
     </p>
-    <div class="review-list">
+    <div class="review-list" data-review-list>
       {
         googleReviews.items.map((item) => (
           <article class="review-card">
@@ -40,3 +40,58 @@ const stars = [1, 2, 3, 4, 5];
     </div>
   </div>
 </section>
+
+<script>
+  type LiveReview = {
+    name: string;
+    rating: number;
+    textOriginal: string;
+  };
+
+  type LivePayload = {
+    averageRating: number;
+    totalReviewCount: number;
+    reviews: LiveReview[];
+  };
+
+  const section = document.querySelector("#ulasan");
+  const scoreEl = section?.querySelector("[data-review-score]");
+  const countEl = section?.querySelector("[data-review-count]");
+  const listEl = section?.querySelector("[data-review-list]");
+  const template = listEl?.querySelector(".review-card");
+
+  function fillStars(card: Element, rating: number) {
+    const label = card.querySelector(".review-stars");
+    if (label) label.setAttribute("aria-label", `${rating} bintang`);
+  }
+
+  function render(payload: LivePayload) {
+    if (!scoreEl || !countEl || !listEl || !template) return;
+    if (!Array.isArray(payload.reviews) || payload.reviews.length === 0) return;
+
+    const rating = Number(payload.averageRating);
+    scoreEl.textContent = Number.isFinite(rating) ? rating.toFixed(1) : "5.0";
+    countEl.textContent = `dari ${payload.totalReviewCount} ulasan di Google`;
+
+    listEl.replaceChildren(
+      ...payload.reviews.map((review) => {
+        const card = template.cloneNode(true) as HTMLElement;
+        const name = card.querySelector("strong");
+        const text = card.querySelector("p");
+        if (name) name.textContent = review.name;
+        if (text) text.textContent = review.textOriginal;
+        fillStars(card, review.rating || 5);
+        return card;
+      }),
+    );
+  }
+
+  fetch("/api/reviews")
+    .then((response) => (response.ok ? response.json() : null))
+    .then((payload: LivePayload | null) => {
+      if (payload) render(payload);
+    })
+    .catch(() => {
+      // Keep the static reviews if the live request fails.
+    });
+</script>
