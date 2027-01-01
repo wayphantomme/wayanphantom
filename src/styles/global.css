@@ -215,10 +215,6 @@ body.nav-open {
   overflow: hidden;
 }
 
-body.nav-open .chat-widget {
-  visibility: hidden;
-}
-
 @media (max-width: 767px) {
   .nav {
     display: none;
